@@ -3,18 +3,20 @@
 import DashboardPage, { formatMemberSince, humanizeAccountStatus } from "@/components/features/dashboard/DashboardPage"
 import type { DashboardDetail } from "@/components/features/dashboard/DashboardPage"
 import { useAuthContext } from "@/context/AuthContext"
-import type { User } from "@/services/auth.service"
+import type { SupervisorProfile } from "@/services/auth.service"
 
-const NEXT_STEPS: { title: string; body: string }[] = [
-  { title: "Intern assignments", body: "See the interns placed with your company." },
-  { title: "Mentor assignment", body: "Assign the mentor who will guide each intern." },
-  { title: "Performance evaluation", body: "Record your evaluation of the intern's work." },
-  { title: "Completion confirmation", body: "Confirm when a deployment is complete." },
+const NEXT_STEPS: { title: string; body: string; href?: string }[] = [
+  { title: "Applications", body: "Review applications from students interested in your company's internships.", href: "/supervisor/applications" },
+  { title: "Deployments", body: "Accept placed interns and confirm when a deployment is complete.", href: "/supervisor/deployments" },
+  { title: "Internships", body: "Post and manage the internship opportunities your company offers.", href: "/supervisor/internships" },
+  { title: "Attendance", body: "Review attendance logs and verify the hours your interns rendered.", href: "/supervisor/attendance" },
+  { title: "Reports", body: "Review weekly accomplishment reports and request revisions where needed.", href: "/supervisor/reports" },
+  { title: "Evaluations", body: "Record and update your evaluation of each intern's work.", href: "/supervisor/evaluations" },
 ]
 
 export function SupervisorDashboard() {
   const { user } = useAuthContext()
-  const profile = (user as User & { supervisorProfile?: { position: string | null; company: { name: string } } })?.supervisorProfile
+  const profile: SupervisorProfile | undefined = user?.supervisorProfile
 
   const details: DashboardDetail[] = [
     { label: "Company", value: profile?.company?.name ?? "Not assigned" },

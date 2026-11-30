@@ -64,6 +64,7 @@ export type SupervisorSignupInput = z.infer<typeof supervisorSignupSchema>
 export type UserRole = "ADMIN" | "DEAN" | "STUDENT" | "COMPANY_SUPERVISOR"
 
 export interface StudentProfile {
+  id: string
   studentNumber: string
   yearLevel: number
   eligibilityStatus: string
@@ -76,8 +77,13 @@ export interface DeanProfile {
 }
 
 export interface SupervisorProfile {
+  id: string
+  userId: string
+  companyId: string
   position: string | null
-  company: { id: string; name: string }
+  createdAt: string
+  updatedAt: string
+  company: { id: string; name: string; departmentId: string; isActive: boolean }
 }
 
 export interface User {

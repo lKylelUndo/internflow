@@ -1,19 +1,58 @@
 "use client"
 
 import * as React from "react"
+import { ArrowRight } from "lucide-react"
 import { cn } from "cn"
 
 function Table({ className, ...props }: React.ComponentProps<"table">) {
+  const scrollRef = React.useRef<HTMLDivElement>(null)
+  const [showScrollHint, setShowScrollHint] = React.useState(false)
+
+  React.useEffect(() => {
+    const container = scrollRef.current
+    if (!container) return
+
+    const measure = () => {
+      setShowScrollHint(container.scrollWidth - container.clientWidth > 2)
+    }
+
+    measure()
+    container.addEventListener("scroll", measure, { passive: true })
+
+    const observer =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null
+    observer?.observe(container)
+    const table = container.querySelector("table")
+    if (table) observer?.observe(table)
+
+    return () => {
+      container.removeEventListener("scroll", measure)
+      observer?.disconnect()
+    }
+  }, [])
+
   return (
-    <div
-      data-slot="table-container"
-      className="relative w-full overflow-x-auto"
-    >
-      <table
-        data-slot="table"
-        className={cn("w-full caption-bottom text-sm", className)}
-        {...props}
-      />
+    <div className="w-full">
+      <div
+        ref={scrollRef}
+        data-slot="table-container"
+        tabIndex={showScrollHint ? 0 : undefined}
+        role={showScrollHint ? "region" : undefined}
+        aria-label={showScrollHint ? "Scrollable table" : undefined}
+        className="relative w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--cpc-gold)]"
+      >
+        <table
+          data-slot="table"
+          className={cn("w-full caption-bottom text-sm", className)}
+          {...props}
+        />
+      </div>
+      {showScrollHint && (
+        <p className="flex items-center justify-center gap-1.5 border-t border-[var(--border)] bg-[var(--cpc-parchment)] px-3 py-2 text-xs font-medium text-[var(--cpc-slate)]">
+          Scroll for more columns
+          <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[var(--cpc-crimson)]" aria-hidden="true" />
+        </p>
+      )}
     </div>
   )
 }

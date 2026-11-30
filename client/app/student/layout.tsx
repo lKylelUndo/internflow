@@ -11,7 +11,16 @@ export const metadata: Metadata = {
 export default function StudentRootLayout({ children }: { children: ReactNode }) {
   return (
     <AuthGuard mode="STUDENT">
-      <PortalShell roleLabel="Student" navItems={[{ href: "/student/dashboard", label: "Dashboard" }]}>{children}</PortalShell>
+      <PortalShell
+        roleLabel="Student"
+        navItems={[
+          { href: "/student/dashboard", label: "Dashboard" },
+          { href: "/student/internships", label: "Internships" },
+          { href: "/student/applications", label: "Applications" },
+        ]}
+      >
+        {children}
+      </PortalShell>
     </AuthGuard>
   )
 }

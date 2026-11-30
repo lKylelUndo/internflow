@@ -131,8 +131,8 @@ export default function DashboardPage({
         </button>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-12">
-        <section aria-label="Account record" className="overflow-hidden rounded-xl border border-[var(--border)] bg-card lg:col-span-7">
+      <div className="space-y-6">
+        <section aria-label="Account record" className="overflow-hidden rounded-xl border border-[var(--border)] bg-card">
           <div className="navy-surface flex items-center gap-4 px-6 py-6">
             <Logo size="md" badge />
             <div className="min-w-0">
@@ -144,9 +144,17 @@ export default function DashboardPage({
               </p>
             </div>
           </div>
-          <dl className="border-b border-[var(--border)] sm:grid sm:grid-cols-2">
-            {details.map((detail) => (
-              <div key={detail.label} className="min-w-0 border-t border-[var(--border)] px-6 py-4 sm:even:border-l">
+          <dl className="grid grid-cols-1 gap-px border-t border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-3">
+            {details.map((detail, index) => (
+              <div
+                key={detail.label}
+                className={cn(
+                  "min-w-0 bg-card px-6 py-4",
+                  index === details.length - 1 && details.length % 2 === 1 && "sm:col-span-2",
+                  index === details.length - 1 && details.length % 3 === 1 && "lg:col-span-3",
+                  index === details.length - 1 && details.length % 3 === 2 && "lg:col-span-2"
+                )}
+              >
                 <dt className="text-xs font-medium text-[var(--cpc-slate)]">
                   {detail.label}
                 </dt>
@@ -158,28 +166,28 @@ export default function DashboardPage({
           </dl>
         </section>
 
-        <aside aria-label="Workspace" className="rounded-xl border border-[var(--border)] bg-card lg:col-span-5">
+        <aside aria-label="Workspace" className="rounded-xl border border-[var(--border)] bg-card">
           <div className="border-b border-[var(--border)] px-6 py-5">
             <h2 className="font-serif text-display-sm font-semibold tracking-tight text-[var(--cpc-navy)]">
               Workspace
             </h2>
           </div>
 
-          <dl className="px-6 py-2">
-            <div className="flex items-center justify-between gap-4 border-b border-[var(--border)] py-3">
+          <dl className="grid grid-cols-1 gap-px bg-[var(--border)] sm:grid-cols-3">
+            <div className="flex items-center justify-between gap-4 bg-card px-6 py-4">
               <dt className="text-xs font-medium text-[var(--cpc-slate)]">Account status</dt>
               <dd className="flex items-center gap-2 text-right text-sm font-medium text-[var(--cpc-navy)]">
                 <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", statusDotClass(user.accountStatus))} aria-hidden="true" />
                 {humanizeAccountStatus(user.accountStatus)}
               </dd>
             </div>
-            <div className="flex items-center justify-between gap-4 border-b border-[var(--border)] py-3">
+            <div className="flex items-center justify-between gap-4 bg-card px-6 py-4">
               <dt className="text-xs font-medium text-[var(--cpc-slate)]">Role</dt>
               <dd className="text-right text-sm font-medium text-[var(--cpc-navy)]">
                 {roleLabel}
               </dd>
             </div>
-            <div className="flex items-center justify-between gap-4 py-3">
+            <div className="flex items-center justify-between gap-4 bg-card px-6 py-4">
               <dt className="text-xs font-medium text-[var(--cpc-slate)]">Member since</dt>
               <dd className="text-right text-sm font-medium text-[var(--cpc-navy)]">
                 {formatMemberSince(user.createdAt)}
@@ -191,9 +199,9 @@ export default function DashboardPage({
             <h3 className="text-xs font-semibold text-[var(--cpc-navy)]">
               Next in this workspace
             </h3>
-            <ul className="mt-3">
+            <ul className="mt-3 grid gap-x-8 sm:grid-cols-2">
               {nextSteps.map((step) => (
-                <li key={step.title} className="border-[var(--cpc-gold-line)] py-4 first:border-t-0 first:pt-0 last:pb-0 sm:border-t">
+                <li key={step.title} className="border-t border-[var(--cpc-gold-line)] py-4">
                   {step.href ? (
                     <Link href={step.href} className="group/step inline-flex items-center gap-1.5 font-serif text-base font-semibold text-[var(--cpc-navy)] transition-colors hover:text-[var(--cpc-crimson)]">
                       {step.title}

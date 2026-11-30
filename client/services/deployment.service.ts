@@ -131,4 +131,18 @@ export const deploymentService = {
     )
     return response.data
   },
+
+  accept: async (deploymentId: string) => {
+    const response = await axiosInstance.patch<DeploymentEnvelope<{ deployment: Deployment }>>(
+      `/api/deployments/v1/${deploymentId}/accept`,
+    )
+    return response.data
+  },
+
+  complete: async (deploymentId: string) => {
+    const response = await axiosInstance.patch<DeploymentEnvelope<{ deployment: Deployment }>>(
+      `/api/deployments/v1/${deploymentId}/complete`,
+    )
+    return response.data
+  },
 }

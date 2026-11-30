@@ -30,7 +30,7 @@ export default function PortalShell({
   return (
     <div className="flex min-h-svh flex-col bg-background">
       <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-background">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 sm:flex-nowrap sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 sm:px-6 xl:flex-nowrap">
           <div className="flex min-w-0 items-center gap-2.5">
             <Logo size="sm" priority />
             <span className="flex min-w-0 flex-col leading-tight">
@@ -43,8 +43,8 @@ export default function PortalShell({
             </span>
           </div>
 
-          <nav aria-label="Portal" className="order-3 w-full sm:order-none sm:w-auto">
-            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--border)] pt-3 sm:border-0 sm:pt-0">
+          <nav aria-label="Portal" className="order-3 w-full xl:order-none xl:w-auto">
+            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--border)] pt-3 xl:border-0 xl:pt-0">
               {navItems.map((item) => {
                 const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`)
                 return (

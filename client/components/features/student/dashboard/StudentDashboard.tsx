@@ -5,11 +5,25 @@ import type { DashboardDetail } from "@/components/features/dashboard/DashboardP
 import { useAuthContext } from "@/context/AuthContext"
 import type { User } from "@/services/auth.service"
 
-const NEXT_STEPS: { title: string; body: string }[] = [
-  { title: "Application and placement", body: "Follow your application through to a placement." },
-  { title: "Hour logging", body: "Record the hours you complete on your deployment." },
-  { title: "Supervisor evaluation", body: "Track your supervisor's evaluation of your work." },
-  { title: "Completion record", body: "Keep your internship completion on your college record." },
+const NEXT_STEPS: { title: string; body: string; href?: string }[] = [
+  {
+    title: "Browse internships",
+    body: "See open placements in your department and apply for the ones that interest you.",
+    href: "/student/internships",
+  },
+  {
+    title: "Your applications",
+    body: "Follow each application from pending through to approval.",
+    href: "/student/applications",
+  },
+  {
+    title: "Deployment and hours",
+    body: "Your deployment details and hour log will appear here once a placement is active.",
+  },
+  {
+    title: "Supervisor evaluation",
+    body: "Your supervisor's evaluation stays with the placement record.",
+  },
 ]
 
 export function StudentDashboard() {

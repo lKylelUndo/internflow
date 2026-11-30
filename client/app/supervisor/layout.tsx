@@ -8,10 +8,20 @@ export const metadata: Metadata = {
   description: "Company supervisor dashboard for InternFlow at Cordova Public College.",
 }
 
+const NAV_ITEMS: { href: string; label: string }[] = [
+  { href: "/supervisor/dashboard", label: "Dashboard" },
+  { href: "/supervisor/applications", label: "Applications" },
+  { href: "/supervisor/deployments", label: "Deployments" },
+  { href: "/supervisor/internships", label: "Internships" },
+  { href: "/supervisor/attendance", label: "Attendance" },
+  { href: "/supervisor/reports", label: "Reports" },
+  { href: "/supervisor/evaluations", label: "Evaluations" },
+]
+
 export default function SupervisorRootLayout({ children }: { children: ReactNode }) {
   return (
     <AuthGuard mode="COMPANY_SUPERVISOR">
-      <PortalShell roleLabel="Company Supervisor" navItems={[{ href: "/supervisor/dashboard", label: "Dashboard" }]}>{children}</PortalShell>
+      <PortalShell roleLabel="Company Supervisor" navItems={NAV_ITEMS}>{children}</PortalShell>
     </AuthGuard>
   )
 }
