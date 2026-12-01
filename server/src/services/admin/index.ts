@@ -1,3 +1,13 @@
+export { adminStatsService } from '@/services/admin/admin.stats.service';
 export { listDeansService } from '@/services/admin/list.deans.service';
+export { listAdminCompaniesService } from '@/services/admin/list.admin.companies.service';
+export { listAdminSupervisorsService } from '@/services/admin/list.admin.supervisors.service';
 export { verifyDeanService } from '@/services/admin/verify.dean.service';
 export { suspendDeanService } from '@/services/admin/suspend.dean.service';
+export { listAdminDepartmentsService } from '@/services/admin/list.admin.departments.service';
+export { createAdminDepartmentService } from '@/services/admin/create.admin.department.service';
+export { updateAdminDepartmentService } from '@/services/admin/update.admin.department.service';
+export { deleteAdminDepartmentService } from '@/services/admin/delete.admin.department.service';
+export { createAdminProgramService } from '@/services/admin/create.admin.program.service';
+export { updateAdminProgramService } from '@/services/admin/update.admin.program.service';
+export { deleteAdminProgramService } from '@/services/admin/delete.admin.program.service';

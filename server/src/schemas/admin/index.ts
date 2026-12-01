@@ -1,2 +1,10 @@
 export { listDeansSchema } from '@/schemas/admin/list.deans.schema';
 export { deanUserIdSchema } from '@/schemas/admin/dean.user.id.schema';
+export { listAdminCompaniesSchema } from '@/schemas/admin/list.admin.companies.schema';
+export { listAdminSupervisorsSchema } from '@/schemas/admin/list.admin.supervisors.schema';
+export { createAdminDepartmentSchema } from '@/schemas/admin/create.admin.department.schema';
+export { updateAdminDepartmentSchema } from '@/schemas/admin/update.admin.department.schema';
+export { adminDepartmentIdSchema } from '@/schemas/admin/admin.department.id.schema';
+export { createAdminProgramSchema } from '@/schemas/admin/create.admin.program.schema';
+export { updateAdminProgramSchema } from '@/schemas/admin/update.admin.program.schema';
+export { adminProgramIdSchema } from '@/schemas/admin/admin.program.id.schema';

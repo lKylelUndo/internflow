@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import { ArrowUpRight, LoaderCircle, RotateCw } from "lucide-react"
 import Link from "next/link"
 import Logo from "@/components/common/layout/Logo"
@@ -18,6 +18,8 @@ export interface DashboardPageProps {
   description: string
   details: DashboardDetail[]
   nextSteps: { title: string; body: string; href?: string }[]
+  /** Optional role-specific content shown between the header and the record. */
+  overview?: ReactNode
 }
 
 const ACCOUNT_STATUS_LABELS: Record<string, string> = {
@@ -75,6 +77,7 @@ export default function DashboardPage({
   description,
   details,
   nextSteps,
+  overview,
 }: DashboardPageProps) {
   const { user, refreshUser, isAuthenticated } = useAuthContext()
   const [isRefreshing, setIsRefreshing] = useState(false)
@@ -130,6 +133,8 @@ export default function DashboardPage({
           {isRefreshing ? "Refreshing…" : "Refresh record"}
         </button>
       </header>
+
+      {overview}
 
       <div className="space-y-6">
         <section aria-label="Account record" className="overflow-hidden rounded-xl border border-[var(--border)] bg-card">

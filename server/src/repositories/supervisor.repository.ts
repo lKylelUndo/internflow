@@ -1,5 +1,34 @@
 import { AccountStatus } from '@/generated/prisma/client';
 import { prisma } from '@/lib/prisma';
+import type { AdminSupervisorFilters } from '@/types/admin';
+
+export const findAllSupervisors = (filters: AdminSupervisorFilters) =>
+  prisma.companySupervisor.findMany({
+    where: {
+      ...(filters.status ? { user: { accountStatus: filters.status } } : {}),
+      ...(filters.companyId || filters.departmentId
+        ? {
+            company: {
+              ...(filters.companyId ? { id: filters.companyId } : {}),
+              ...(filters.departmentId ? { departmentId: filters.departmentId } : {}),
+            },
+          }
+        : {}),
+      ...(filters.search
+        ? {
+            OR: [
+              { user: { firstName: { contains: filters.search, mode: 'insensitive' } } },
+              { user: { lastName: { contains: filters.search, mode: 'insensitive' } } },
+              { user: { email: { contains: filters.search, mode: 'insensitive' } } },
+              { user: { contactNumber: { contains: filters.search, mode: 'insensitive' } } },
+              { company: { name: { contains: filters.search, mode: 'insensitive' } } },
+            ],
+          }
+        : {}),
+    },
+    include: { user: true, company: { include: { department: true } } },
+    orderBy: [{ user: { lastName: 'asc' } }, { user: { firstName: 'asc' } }],
+  });
 
 export const findSupervisorsByDepartment = (departmentId: string, status?: AccountStatus) =>
   prisma.companySupervisor.findMany({

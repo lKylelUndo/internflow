@@ -11,7 +11,18 @@ export const metadata: Metadata = {
 export default function AdminRootLayout({ children }: { children: ReactNode }) {
   return (
     <AuthGuard mode="ADMIN">
-      <PortalShell roleLabel="Administrator" navItems={[{ href: "/admin/dashboard", label: "Dashboard" }, { href: "/admin/deans", label: "Deans" }]}>{children}</PortalShell>
+      <PortalShell
+        roleLabel="Administrator"
+        navItems={[
+          { href: "/admin/dashboard", label: "Dashboard" },
+          { href: "/admin/deans", label: "Deans" },
+          { href: "/admin/academic", label: "Academic" },
+          { href: "/admin/companies", label: "Companies" },
+          { href: "/admin/supervisors", label: "Supervisors" },
+        ]}
+      >
+        {children}
+      </PortalShell>
     </AuthGuard>
   )
 }

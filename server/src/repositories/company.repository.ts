@@ -1,5 +1,26 @@
 import { prisma } from '@/lib/prisma';
+import type { AdminCompanyFilters } from '@/types/admin';
 import type { CreateCompanyRecord, UpdateCompanyRecord } from '@/types/company';
+
+export const findAllCompanies = (filters: AdminCompanyFilters) =>
+  prisma.company.findMany({
+    where: {
+      ...(filters.departmentId ? { departmentId: filters.departmentId } : {}),
+      ...(filters.isActive !== undefined ? { isActive: filters.isActive } : {}),
+      ...(filters.search
+        ? {
+            OR: [
+              { name: { contains: filters.search, mode: 'insensitive' } },
+              { address: { contains: filters.search, mode: 'insensitive' } },
+              { contactEmail: { contains: filters.search, mode: 'insensitive' } },
+              { contactNumber: { contains: filters.search, mode: 'insensitive' } },
+            ],
+          }
+        : {}),
+    },
+    orderBy: { name: 'asc' },
+    include: { department: true, _count: { select: { supervisors: true, internships: true } } },
+  });
 
 export const findCompaniesByDepartment = (departmentId: string) =>
   prisma.company.findMany({
