@@ -103,7 +103,7 @@ export function EvaluationSection({ deploymentId, reloadKey }: EvaluationSection
   const retry = () => setRetryKey((key) => key + 1)
 
   return (
-    <section aria-labelledby="evaluation-heading" className="space-y-4">
+    <section id="evaluation" aria-labelledby="evaluation-heading" className="scroll-mt-24 space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="evaluation-heading" className="font-serif text-display-sm font-semibold tracking-tight text-[var(--cpc-navy)]">Supervisor evaluation</h2>

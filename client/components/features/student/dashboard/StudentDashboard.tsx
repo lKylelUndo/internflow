@@ -24,6 +24,7 @@ const NEXT_STEPS: { title: string; body: string; href?: string }[] = [
   {
     title: "Supervisor evaluation",
     body: "Your supervisor's evaluation stays with the placement record.",
+    href: "/student/deployment#evaluation",
   },
 ]
 

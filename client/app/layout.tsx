@@ -22,7 +22,7 @@ const display = Fraunces({
 export const metadata: Metadata = {
   title: {
     default: "InternFlow — Cordova Public College",
-    template: "%s · InternFlow",
+    template: "%s — InternFlow",
   },
   description:
     "Internship deployment and monitoring system for Cordova Public College, Cebu, Philippines. Student internship applications, dean and company supervision, and administrative oversight.",

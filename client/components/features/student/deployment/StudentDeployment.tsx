@@ -141,6 +141,14 @@ export function StudentDeployment() {
 
   const handleRecordsChanged = () => setReloadKey((key) => key + 1)
 
+  useEffect(() => {
+    if (!selected || window.location.hash !== "#evaluation") return
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById("evaluation")?.scrollIntoView({ behavior: "smooth", block: "start" })
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [selected])
+
   return (
     <div className="space-y-8">
       <header className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-8">

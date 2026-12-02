@@ -5,7 +5,6 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 
 export const metadata: Metadata = {
-  title: "Account",
   description: "Sign in or apply for an internship account at Cordova Public College.",
 }
 
