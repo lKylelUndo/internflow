@@ -10,7 +10,7 @@ const NEXT_STEPS: { title: string; body: string; href?: string }[] = [
   { title: "Company partners", body: "Review the companies hosting interns across the college.", href: "/admin/companies" },
   { title: "Supervisor accounts", body: "Review company supervisors and their account status.", href: "/admin/supervisors" },
   { title: "Departments and programs", body: "Maintain the academic structure the placements run on.", href: "/admin/academic" },
-  { title: "Deployment oversight", body: "Monitor placements and reports across the college." },
+  { title: "Deployment oversight", body: "Monitor placements and reports across the college.", href: "/admin/deployments" },
 ]
 
 export function AdminDashboard() {

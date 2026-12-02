@@ -8,6 +8,7 @@ import {
   deleteAdminProgramService,
   listAdminCompaniesService,
   listAdminDepartmentsService,
+  listAdminDeploymentsService,
   listAdminSupervisorsService,
   listDeansService,
   suspendDeanService,
@@ -18,11 +19,13 @@ import {
 import type {
   AdminCompanyFilters,
   AdminDepartmentIdParams,
+  AdminDeploymentFilters,
   AdminProgramIdParams,
   AdminSupervisorFilters,
   CreateAdminDepartmentInput,
   CreateAdminProgramInput,
   ListAdminCompaniesQuery,
+  ListAdminDeploymentsQuery,
   ListAdminSupervisorsQuery,
   UpdateAdminDepartmentInput,
   UpdateAdminProgramInput,
@@ -63,6 +66,19 @@ class AdminController {
     };
 
     const response = await listAdminSupervisorsService.execute(filters);
+    return res.status(response.code).json(response);
+  };
+
+  public listDeployments = async (req: Request, res: Response) => {
+    const query = req.query as ListAdminDeploymentsQuery;
+    const filters: AdminDeploymentFilters = {
+      ...(query.status ? { status: query.status } : {}),
+      ...(query.departmentId ? { departmentId: query.departmentId } : {}),
+      ...(query.companyId ? { companyId: query.companyId } : {}),
+      ...(query.search ? { search: query.search.trim() } : {}),
+    };
+
+    const response = await listAdminDeploymentsService.execute(filters);
     return res.status(response.code).json(response);
   };
 

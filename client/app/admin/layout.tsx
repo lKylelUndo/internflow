@@ -17,6 +17,7 @@ export default function AdminRootLayout({ children }: { children: ReactNode }) {
           { href: "/admin/dashboard", label: "Dashboard" },
           { href: "/admin/deans", label: "Deans" },
           { href: "/admin/academic", label: "Academic" },
+          { href: "/admin/deployments", label: "Deployments" },
           { href: "/admin/companies", label: "Companies" },
           { href: "/admin/supervisors", label: "Supervisors" },
         ]}

@@ -1,6 +1,7 @@
 export { adminStatsService } from '@/services/admin/admin.stats.service';
 export { listDeansService } from '@/services/admin/list.deans.service';
 export { listAdminCompaniesService } from '@/services/admin/list.admin.companies.service';
+export { listAdminDeploymentsService } from '@/services/admin/list.admin.deployments.service';
 export { listAdminSupervisorsService } from '@/services/admin/list.admin.supervisors.service';
 export { verifyDeanService } from '@/services/admin/verify.dean.service';
 export { suspendDeanService } from '@/services/admin/suspend.dean.service';

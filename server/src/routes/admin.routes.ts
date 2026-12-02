@@ -11,6 +11,7 @@ import {
   createAdminProgramSchema,
   deanUserIdSchema,
   listAdminCompaniesSchema,
+  listAdminDeploymentsSchema,
   listAdminSupervisorsSchema,
   listDeansSchema,
   updateAdminDepartmentSchema,
@@ -60,6 +61,13 @@ adminRoutes.get(
   adminOnly,
   validateSchema(listAdminSupervisorsSchema),
   adminController.listSupervisors,
+);
+adminRoutes.get(
+  '/deployments',
+  authMiddleware.execute,
+  adminOnly,
+  validateSchema(listAdminDeploymentsSchema),
+  adminController.listDeployments,
 );
 
 adminRoutes.get(
