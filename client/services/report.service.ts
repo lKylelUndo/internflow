@@ -44,6 +44,27 @@ export const reportSchema = z.object({
 
 export type Report = z.infer<typeof reportSchema>
 
+/** Body accepted by POST /api/reports/v1. Week dates are ISO date strings. */
+export const createReportInputSchema = z.object({
+  deploymentId: z.string().uuid("Select a valid deployment."),
+  weekStart: z.string().min(1, "Week start is required."),
+  weekEnd: z.string().min(1, "Week end is required."),
+  activities: z.string().trim().min(10, "Describe at least 10 characters of activities.").max(5000, "Activities cannot exceed 5000 characters."),
+})
+
+export type CreateReportInput = z.infer<typeof createReportInputSchema>
+
+/** Body accepted by PATCH /api/reports/v1/:reportId. Editing resubmits as PENDING. */
+export const updateReportInputSchema = z.object({
+  weekStart: z.string().min(1, "Week start is required.").optional(),
+  weekEnd: z.string().min(1, "Week end is required.").optional(),
+  activities: z.string().trim().min(10, "Describe at least 10 characters of activities.").max(5000, "Activities cannot exceed 5000 characters.").optional(),
+}).refine((input) => Object.keys(input).length > 0, {
+  message: "Update at least one field.",
+})
+
+export type UpdateReportInput = z.infer<typeof updateReportInputSchema>
+
 export const reviewReportInputSchema = z.object({
   status: z.enum(["REVIEWED", "REVISION_REQUESTED", "APPROVED"]),
   feedback: z.string().trim().min(3, "Enter feedback of at least 3 characters.").max(1000, "Feedback cannot exceed 1000 characters.").optional(),
@@ -63,12 +84,28 @@ export interface ReportEnvelope<T = unknown> {
   errors?: { path: string; message: string }[]
 }
 
-/** Supervisor-side weekly report calls; every method returns the envelope. */
+/** Weekly report calls; every method returns the backend envelope. */
 export const reportService = {
   list: async (params?: { deploymentId?: string; status?: ReportStatus }) => {
     const response = await axiosInstance.get<ReportEnvelope<{ reports: Report[] }>>(
       "/api/reports/v1",
       { params },
+    )
+    return response.data
+  },
+
+  create: async (input: CreateReportInput) => {
+    const response = await axiosInstance.post<ReportEnvelope<{ report: Report }>>(
+      "/api/reports/v1",
+      input,
+    )
+    return response.data
+  },
+
+  update: async (reportId: string, input: UpdateReportInput) => {
+    const response = await axiosInstance.patch<ReportEnvelope<{ report: Report }>>(
+      `/api/reports/v1/${reportId}`,
+      input,
     )
     return response.data
   },

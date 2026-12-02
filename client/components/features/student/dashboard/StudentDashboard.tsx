@@ -19,6 +19,7 @@ const NEXT_STEPS: { title: string; body: string; href?: string }[] = [
   {
     title: "Deployment and hours",
     body: "Your deployment details and hour log will appear here once a placement is active.",
+    href: "/student/deployment",
   },
   {
     title: "Supervisor evaluation",

@@ -44,6 +44,30 @@ export const attendanceSchema = z.object({
 
 export type Attendance = z.infer<typeof attendanceSchema>
 
+/** Body accepted by POST /api/attendance/v1. Date/time values are ISO strings. */
+export const createAttendanceInputSchema = z.object({
+  deploymentId: z.string().uuid("Select a valid deployment."),
+  date: z.string().min(1, "Date is required."),
+  timeIn: z.string().optional(),
+  timeOut: z.string().optional(),
+  status: attendanceStatusSchema.optional(),
+  remarks: z.string().max(500, "Remarks cannot exceed 500 characters.").optional(),
+})
+
+export type CreateAttendanceInput = z.infer<typeof createAttendanceInputSchema>
+
+/** Body accepted by PATCH /api/attendance/v1/:attendanceId. Null clears a time or remark. */
+export const updateAttendanceInputSchema = z.object({
+  timeIn: z.string().nullable().optional(),
+  timeOut: z.string().nullable().optional(),
+  status: attendanceStatusSchema.optional(),
+  remarks: z.string().max(500, "Remarks cannot exceed 500 characters.").nullable().optional(),
+}).refine((input) => Object.keys(input).length > 0, {
+  message: "Update at least one field.",
+})
+
+export type UpdateAttendanceInput = z.infer<typeof updateAttendanceInputSchema>
+
 export interface AttendanceEnvelope<T = unknown> {
   status: "success" | "error"
   code: number
@@ -53,12 +77,28 @@ export interface AttendanceEnvelope<T = unknown> {
   errors?: { path: string; message: string }[]
 }
 
-/** Supervisor-side attendance review calls; every method returns the envelope. */
+/** Attendance calls; every method returns the backend envelope. */
 export const attendanceService = {
   list: async (params?: { deploymentId?: string; status?: AttendanceStatus }) => {
     const response = await axiosInstance.get<AttendanceEnvelope<{ attendances: Attendance[] }>>(
       "/api/attendance/v1",
       { params },
+    )
+    return response.data
+  },
+
+  create: async (input: CreateAttendanceInput) => {
+    const response = await axiosInstance.post<AttendanceEnvelope<{ attendance: Attendance }>>(
+      "/api/attendance/v1",
+      input,
+    )
+    return response.data
+  },
+
+  update: async (attendanceId: string, input: UpdateAttendanceInput) => {
+    const response = await axiosInstance.patch<AttendanceEnvelope<{ attendance: Attendance }>>(
+      `/api/attendance/v1/${attendanceId}`,
+      input,
     )
     return response.data
   },

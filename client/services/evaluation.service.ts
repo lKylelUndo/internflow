@@ -88,7 +88,7 @@ export interface EvaluationEnvelope<T = unknown> {
   errors?: { path: string; message: string }[]
 }
 
-/** Supervisor-side evaluation calls; every method returns the envelope. */
+/** Evaluation calls for supervisors and deans; every method returns the envelope. */
 export const evaluationService = {
   list: async (params?: { deploymentId?: string; status?: EvaluationStatus }) => {
     const response = await axiosInstance.get<EvaluationEnvelope<{ evaluations: Evaluation[] }>>(
@@ -117,6 +117,13 @@ export const evaluationService = {
     const response = await axiosInstance.patch<EvaluationEnvelope<{ evaluation: Evaluation }>>(
       `/api/evaluations/v1/${evaluationId}`,
       input,
+    )
+    return response.data
+  },
+
+  review: async (evaluationId: string) => {
+    const response = await axiosInstance.patch<EvaluationEnvelope<{ evaluation: Evaluation }>>(
+      `/api/evaluations/v1/${evaluationId}/review`,
     )
     return response.data
   },

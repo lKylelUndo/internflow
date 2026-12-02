@@ -17,6 +17,7 @@ export default function StudentRootLayout({ children }: { children: ReactNode })
           { href: "/student/dashboard", label: "Dashboard" },
           { href: "/student/internships", label: "Internships" },
           { href: "/student/applications", label: "Applications" },
+          { href: "/student/deployment", label: "Deployment" },
         ]}
       >
         {children}

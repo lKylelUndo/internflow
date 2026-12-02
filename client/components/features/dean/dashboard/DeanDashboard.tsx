@@ -9,7 +9,7 @@ const NEXT_STEPS: { title: string; body: string; href?: string }[] = [
   { title: "Student eligibility review", body: "Verify student eligibility before a placement is deployed.", href: "/dean/students" },
   { title: "Placement coordination", body: "Coordinate placements across your department.", href: "/dean/deployments" },
   { title: "Supervisor liaison", body: "Keep in step with the company supervisors hosting your interns.", href: "/dean/supervisors" },
-  { title: "Progress monitoring", body: "Follow intern progress through the deployment." },
+  { title: "Progress monitoring", body: "Track placements and review submitted supervisor evaluations.", href: "/dean/progress" },
 ]
 
 export function DeanDashboard() {
