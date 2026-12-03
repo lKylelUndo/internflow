@@ -5,7 +5,16 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import Logo from "@/components/common/layout/Logo"
 import { buttonVariants } from "@/components/ui/button"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuPortal, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuPortal,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { useAuthContext } from "@/context/AuthContext"
 import { cn } from "@/lib/utils"
 
@@ -107,15 +116,17 @@ function UserMenu({ roleLabel }: { roleLabel: string }) {
       </DropdownMenuTrigger>
       <DropdownMenuPortal>
         <DropdownMenuContent align="end" className="w-60">
-          <DropdownMenuLabel className="block py-1.5 text-left">
-            <span className="block truncate text-sm font-semibold text-[var(--cpc-navy)]">{name}</span>
-            <span className="mt-0.5 block truncate text-xs font-normal text-[var(--cpc-slate)]">
-              {user?.email ?? "Not assigned"}
-            </span>
-            <span className="mt-2 block text-xs text-[var(--cpc-slate)]">
-              Role: <span className="font-medium text-[var(--cpc-navy)]">{roleLabel}</span>
-            </span>
-          </DropdownMenuLabel>
+          <DropdownMenuGroup>
+            <DropdownMenuLabel className="block py-1.5 text-left">
+              <span className="block truncate text-sm font-semibold text-[var(--cpc-navy)]">{name}</span>
+              <span className="mt-0.5 block truncate text-xs font-normal text-[var(--cpc-slate)]">
+                {user?.email ?? "Not assigned"}
+              </span>
+              <span className="mt-2 block text-xs text-[var(--cpc-slate)]">
+                Role: <span className="font-medium text-[var(--cpc-navy)]">{roleLabel}</span>
+              </span>
+            </DropdownMenuLabel>
+          </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={logout}>
             <LogOut aria-hidden="true" />
