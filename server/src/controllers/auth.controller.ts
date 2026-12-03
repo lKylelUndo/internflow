@@ -9,35 +9,44 @@ const REFRESH_TOKEN_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
 const REFRESH_TOKEN_PATH = '/api/auth/v1';
 
 class AuthController {
+  // Single source of truth for cookie attributes - set and clear must match
+  // or browsers keep the cookie (logout silently fails).
+  private getCookieOptions = () => {
+    const isProduction = ENV.NODE_ENV === 'production';
+
+    return {
+      httpOnly: true,
+      secure: isProduction,
+      // Production serves the client and API from separate sites (Vercel and
+      // Render), so auth cookies must be SameSite=None to survive the XHR.
+      sameSite: (isProduction ? 'none' : 'lax') as 'none' | 'lax',
+      path: '/',
+      // CHIPS: lets the cross-site session survive third-party-cookie
+      // blocking (e.g. Chrome Incognito). Requires Secure + SameSite=None,
+      // so production-only - browsers reject Partitioned without Secure.
+      ...(isProduction ? { partitioned: true } : {}),
+    };
+  };
+
   private setAuthCookies = (res: Response, tokens: AuthTokens): void => {
-    const secure = ENV.NODE_ENV === 'production';
+    const base = this.getCookieOptions();
 
     res.cookie('accessToken', tokens.accessToken, {
-      httpOnly: true,
-      sameSite: 'lax',
-      secure,
+      ...base,
       maxAge: ACCESS_TOKEN_MAX_AGE,
-      path: '/',
     });
     res.cookie('refreshToken', tokens.refreshToken, {
-      httpOnly: true,
-      sameSite: 'lax',
-      secure,
+      ...base,
       maxAge: REFRESH_TOKEN_MAX_AGE,
       path: REFRESH_TOKEN_PATH,
     });
   };
 
   private clearAuthCookies = (res: Response): void => {
-    const secure = ENV.NODE_ENV === 'production';
+    const base = this.getCookieOptions();
 
-    res.clearCookie('accessToken', { httpOnly: true, sameSite: 'lax', secure, path: '/' });
-    res.clearCookie('refreshToken', {
-      httpOnly: true,
-      sameSite: 'lax',
-      secure,
-      path: REFRESH_TOKEN_PATH,
-    });
+    res.clearCookie('accessToken', base);
+    res.clearCookie('refreshToken', { ...base, path: REFRESH_TOKEN_PATH });
   };
 
   private respond = <T extends object>(res: Response, response: ServiceResponse<T>): Response => {
