@@ -8,7 +8,6 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field
 import { Input, PasswordInput } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { academicService } from "@/services/academic.service"
-import { companyService } from "@/services/company.service"
 import { authService, deanSignupSchema, studentSignupSchema, supervisorSignupSchema, type DeanSignupInput, type StudentSignupInput, type SupervisorSignupInput } from "@/services/auth.service"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm, useWatch, type Resolver } from "react-hook-form"
@@ -31,11 +30,11 @@ interface SignupFormValues {
   yearLevel: number
   programId: string
   departmentId: string
-  companyId: string
+  companyName: string
   position: string
 }
 
-const SIGNUP_FIELDS = ["firstName", "middleName", "lastName", "email", "password", "contactNumber", "studentNumber", "yearLevel", "programId", "departmentId", "companyId", "position"] as const
+const SIGNUP_FIELDS = ["firstName", "middleName", "lastName", "email", "password", "contactNumber", "studentNumber", "yearLevel", "programId", "departmentId", "companyName", "position"] as const
 type SignupField = (typeof SIGNUP_FIELDS)[number]
 
 /** Backend paths may be prefixed (body.email) or nested; map them to a form field. */
@@ -85,17 +84,9 @@ interface DepartmentOption {
   programs: { id: string; name: string }[]
 }
 
-interface CompanyOption {
-  id: string
-  name: string
-  address: string
-  description: string
-}
-
 export default function SignupForm({ role }: SignupFormProps) {
   const [departments, setDepartments] = useState<DepartmentOption[]>([])
   const [departmentsLoading, setDepartmentsLoading] = useState(true)
-  const [companyState, setCompanyState] = useState<{ departmentId: string; companies: CompanyOption[] }>({ departmentId: "", companies: [] })
 
   useEffect(() => {
     let cancelled = false
@@ -138,47 +129,21 @@ export default function SignupForm({ role }: SignupFormProps) {
       yearLevel: 1,
       programId: "",
       departmentId: "",
-      companyId: "",
+      companyName: "",
       position: "",
     },
   })
 
   const { errors, isSubmitting } = form.formState
 
-  // Cascading selects stay reactive: programs and companies are derived from
-  // the watched department, not read once from getValues(). useWatch is the
-  // compiler-safe form of form.watch for this subscription.
+  // Programs stay reactive: they are derived from the watched department,
+  // not read once from getValues(). useWatch is the compiler-safe form of
+  // form.watch for this subscription.
   const departmentId = useWatch({ control: form.control, name: "departmentId" })
   const programs = role === "student" ? departments.find((department) => department.id === departmentId)?.programs ?? [] : []
 
   const departmentItems = departments.map((department) => ({ value: department.id, label: department.name }))
   const programItems = programs.map((program) => ({ value: program.id, label: program.name }))
-  const companies = companyState.departmentId === departmentId ? companyState.companies : []
-  const companyItems = companies.map((company) => ({ value: company.id, label: company.name }))
-  const companiesLoading = role === "supervisor" && !!departmentId && companyState.departmentId !== departmentId
-
-  useEffect(() => {
-    if (role !== "supervisor" || !departmentId) {
-      return
-    }
-    let cancelled = false
-    const loadCompanies = async () => {
-      try {
-        const envelope = await companyService.getPublicCompanies(departmentId)
-        if (!cancelled) {
-          setCompanyState({ departmentId, companies: envelope?.data?.companies ?? [] })
-        }
-      } catch {
-        if (!cancelled) {
-          setCompanyState({ departmentId, companies: [] })
-        }
-      }
-    }
-    void loadCompanies()
-    return () => {
-      cancelled = true
-    }
-  }, [departmentId, role])
 
   async function onSubmit(data: SignupFormValues) {
     try {
@@ -223,7 +188,8 @@ export default function SignupForm({ role }: SignupFormProps) {
             email: data.email,
             password: data.password,
             contactNumber: data.contactNumber,
-            companyId: data.companyId,
+            departmentId: data.departmentId,
+            companyName: data.companyName,
             position: data.position,
           }
           await authService.signupSupervisor(payload)
@@ -376,7 +342,7 @@ export default function SignupForm({ role }: SignupFormProps) {
                       field.onChange(value ?? "")
                       // A new department invalidates both downstream choices.
                       form.setValue("programId", "")
-                      form.setValue("companyId", "")
+                      form.setValue("companyName", "")
                     }}
                     disabled={departmentsLoading}
                   >
@@ -428,34 +394,22 @@ export default function SignupForm({ role }: SignupFormProps) {
 
           {role === "supervisor" && (
             <>
-              <Controller
-                name="companyId"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field>
-                    <FieldLabel htmlFor="form-rhf-companyId">Company</FieldLabel>
-                    <Select
-                      items={companyItems}
-                      value={field.value || null}
-                      onValueChange={(value) => field.onChange(value ?? "")}
-                      disabled={companiesLoading || !departmentId}
-                    >
-                      <SelectTrigger id="form-rhf-companyId" aria-invalid={fieldState.invalid} className="h-11 w-full data-[size=default]:h-11">
-                        <SelectValue placeholder="Choose a company" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {companies.map((company) => (
-                          <SelectItem key={company.id} value={company.id}>{company.name}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FieldError errors={[fieldState.error]} />
-                    {companiesLoading && (
-                      <p className="mt-1 text-xs text-[var(--cpc-slate)]">Loading companies…</p>
-                    )}
-                  </Field>
-                )}
-              />
+              <Field>
+                <FieldLabel htmlFor="form-rhf-companyName">Company</FieldLabel>
+                <Input
+                  id="form-rhf-companyName"
+                  type="text"
+                  placeholder="Enter the registered company name"
+                  autoComplete="organization"
+                  aria-invalid={!!errors.companyName}
+                  className="h-11 px-3.5"
+                  {...form.register("companyName")}
+                />
+                <FieldError errors={[errors.companyName]} />
+                <p className="mt-1 text-xs text-[var(--cpc-slate)]">
+                  Enter the active company registered under this department.
+                </p>
+              </Field>
               <Field>
                 <FieldLabel htmlFor="form-rhf-position">Position</FieldLabel>
                 <Input id="form-rhf-position" placeholder="e.g. Internship Coordinator" aria-invalid={!!errors.position} className="h-11 px-3.5" {...form.register("position")} />

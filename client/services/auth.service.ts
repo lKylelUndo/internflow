@@ -51,7 +51,12 @@ export const supervisorSignupSchema = z.object({
     .min(8, "Password must be at least 8 characters.")
     .max(128, "Password is too long."),
   contactNumber: z.string().optional().default(""),
-  companyId: z.string().uuid("Select a valid company."),
+  departmentId: z.string().uuid("Select a valid department."),
+  companyName: z
+    .string()
+    .trim()
+    .min(2, "Enter the company name.")
+    .max(150, "Company name must be 150 characters or fewer."),
   position: z.string().optional().default(""),
 })
 

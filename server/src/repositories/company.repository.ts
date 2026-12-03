@@ -32,6 +32,15 @@ export const findCompaniesByDepartment = (departmentId: string) =>
 export const findCompanyById = (companyId: string) =>
   prisma.company.findUnique({ where: { id: companyId } });
 
+export const findActiveCompanyByNameInDepartment = (companyName: string, departmentId: string) =>
+  prisma.company.findFirst({
+    where: {
+      name: { equals: companyName.trim(), mode: 'insensitive' },
+      departmentId,
+      isActive: true,
+    },
+  });
+
 export const findPublicCompaniesByDepartment = (departmentId: string) =>
   prisma.company.findMany({
     where: { departmentId, isActive: true },

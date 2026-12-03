@@ -1,6 +1,7 @@
 import { Prisma } from '@/generated/prisma/client';
 import { hashPassword } from '@/lib/bcrypt';
-import { findCompanyById } from '@/repositories/company.repository';
+import { findActiveCompanyByNameInDepartment } from '@/repositories/company.repository';
+import { findDepartmentById } from '@/repositories/academic.repository';
 import { createSupervisorWithProfile, findByEmail } from '@/repositories/user.repository';
 import { sanitizeUser } from '@/utils/sanitize-user';
 import type { SupervisorSignupData, SupervisorSignupInput } from '@/types/auth';
@@ -11,13 +12,23 @@ export const supervisorSignupService = {
     const email = input.email.trim().toLowerCase();
 
     try {
-      const company = await findCompanyById(input.companyId);
-      if (!company || !company.isActive) {
+      const department = await findDepartmentById(input.departmentId);
+      if (!department) {
         return {
           status: 'error',
           code: 400,
-          message: 'Company not found or inactive',
-          path: 'companyId',
+          message: 'Department not found',
+          path: 'departmentId',
+        };
+      }
+
+      const company = await findActiveCompanyByNameInDepartment(input.companyName.trim(), input.departmentId);
+      if (!company) {
+        return {
+          status: 'error',
+          code: 400,
+          message: 'Company not found or inactive in this department.',
+          path: 'companyName',
         };
       }
 
