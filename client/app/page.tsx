@@ -57,47 +57,94 @@ const ROLES = [
   },
 ] as const
 
+/* The handoffs the system actually records. Role and stage labels only —
+   no names, dates, numbers, statuses, or results are invented. */
+const PLACEMENT_RECORD = [
+  {
+    role: "Student",
+    stage: "Application",
+    action: "Submits the placement application",
+  },
+  {
+    role: "Dean",
+    stage: "Eligibility",
+    action: "Verifies eligibility before placement",
+  },
+  {
+    role: "Administrator",
+    stage: "Deployment",
+    action: "Oversees deployments and account access",
+  },
+  {
+    role: "Company supervisor",
+    stage: "Evaluation",
+    action: "Records the on-site evaluation",
+  },
+] as const
+
 /**
- * Hero visual: the system itself, drawn in CSS/SVG. A navy panel carrying
- * the crest in a white badge, a gold hairline, and one line of product copy.
- * Deliberately does NOT repeat the role or process copy in the sections
- * below, and carries no invented figures.
+ * Hero visual: the placement record itself, drawn as an institutional
+ * document. Crest letterhead, a gold hairline, then a register of the four
+ * real handoffs carried by a gold timeline. No invented figures, no data.
  */
 function PlacementDiagram() {
   return (
-    <div className="navy-surface relative overflow-hidden rounded-2xl border border-white/10 px-6 py-7 sm:px-8 sm:py-9">
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full text-white/[0.07]"
-      >
-        <defs>
-          <pattern
-            id="internflow-record-grid"
-            width="28"
-            height="28"
-            patternUnits="userSpaceOnUse"
-          >
-            <path d="M28 0 L0 0 L0 28" fill="none" stroke="currentColor" strokeWidth="1" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#internflow-record-grid)" />
-      </svg>
-
-      <div className="relative">
-        <div className="flex items-start justify-between gap-4">
-          <Logo size="md" badge />
-          <div className="text-right">
-            <p className="font-serif text-sm font-semibold">Placement record</p>
-            <p className="text-xs text-[var(--cpc-on-navy-muted)]">Cordova Public College</p>
-          </div>
+    <div className="navy-surface rounded-2xl border border-[var(--cpc-gold-line)] px-6 py-7 sm:px-8 sm:py-9">
+      <div className="flex items-center gap-4">
+        <Logo size="md" badge />
+        <div className="min-w-0">
+          <p className="font-serif text-base font-semibold leading-snug text-[var(--cpc-on-navy)] sm:text-lg">
+            Cordova Public College
+          </p>
+          <p className="mt-1 text-xs leading-snug text-[var(--cpc-on-navy-muted)]">
+            Internship deployment and monitoring
+          </p>
         </div>
-
-        <div className="mt-6 h-px w-full bg-[var(--cpc-gold)]/70" />
-
-        <p className="mt-7 text-sm leading-relaxed text-[var(--cpc-on-navy-muted)]">
-          Every sign-off stays with the placement.
-        </p>
       </div>
+
+      <div className="mt-7 h-px w-full bg-[var(--cpc-gold)]/70" />
+
+      <h2 className="mt-7 font-serif text-display-sm font-semibold tracking-tight text-[var(--cpc-on-navy)]">
+        Placement record
+      </h2>
+      <p className="mt-2 text-sm leading-relaxed text-[var(--cpc-on-navy-muted)]">
+        Four roles, one record, from application to completion.
+      </p>
+
+      <ol className="mt-8">
+        {PLACEMENT_RECORD.map((entry, index) => (
+          <li key={entry.role} className="relative grid grid-cols-[0.75rem_1fr] gap-x-4 pb-6 last:pb-0">
+            {index < PLACEMENT_RECORD.length - 1 && (
+              <span
+                aria-hidden="true"
+                className="absolute top-4 bottom-0 left-[5.5px] w-px bg-[var(--cpc-gold)]/60"
+              />
+            )}
+            <span
+              aria-hidden="true"
+              className="relative z-10 mt-[5px] h-3 w-3 rounded-full border border-[var(--cpc-gold)] bg-[var(--cpc-navy-field)]"
+            />
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+              <div className="min-w-0">
+                <p className="text-sm font-medium leading-snug text-[var(--cpc-on-navy)]">
+                  {entry.role}
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--cpc-on-navy-muted)]">
+                  {entry.action}
+                </p>
+              </div>
+              <p className="shrink-0 font-serif text-sm leading-snug text-[var(--cpc-gold)] sm:text-right">
+                {entry.stage}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div className="mt-8 h-px w-full bg-[var(--cpc-gold)]/40" />
+      <p className="mt-5 font-serif text-sm leading-relaxed text-[var(--cpc-on-navy-muted)]">
+        Every sign-off stays with the placement.
+      </p>
     </div>
   )
 }

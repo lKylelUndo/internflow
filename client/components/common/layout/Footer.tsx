@@ -1,38 +1,56 @@
 import Link from "next/link"
 import Logo from "@/components/common/layout/Logo"
 
-const FOOTER_LINKS = [
+const EXPLORE_LINKS = [
   { href: "/#top", label: "Home" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#who-it-serves", label: "Who it serves" },
+] as const
+
+const ACCESS_LINKS = [
   { href: "/login", label: "Sign in" },
   { href: "/signup/student", label: "Apply as a student" },
 ] as const
 
 /**
- * Public footer on the navy field. Crest in a white circular badge, linked
- * home; concise institution and product copy; only links that resolve. Not
- * rendered on auth pages.
+ * Public institutional footer on the navy field. The college identity carries
+ * the block; Explore and Access stay quiet beside it. Only links that resolve.
+ * Not rendered on auth pages.
  */
 export default function Footer() {
   return (
-    <footer className="navy-surface border-t border-white/10">
-      <div className="mx-auto max-w-7xl px-6 py-12">
-        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between md:gap-16">
-          <div className="max-w-md">
-            <Link href="/#top" aria-label="InternFlow home" className="flex items-center gap-3 rounded-lg">
-              <Logo size="sm" badge />
+    <footer className="navy-surface border-t border-[var(--cpc-gold-line)]">
+      <div className="mx-auto max-w-7xl px-6 pt-14 pb-8 sm:pt-16">
+        <div className="grid gap-12 md:grid-cols-12 md:gap-10">
+          <div className="md:col-span-5">
+            <Link
+              href="/#top"
+              aria-label="InternFlow home"
+              className="inline-flex items-center gap-4 rounded-lg"
+            >
+              <Logo size="md" badge />
               <span className="flex flex-col leading-tight">
-                <span className="font-serif text-lg font-semibold tracking-tight">InternFlow</span>
-                <span className="text-xs text-[var(--cpc-on-navy-muted)]">Cordova Public College</span>
+                <span className="font-serif text-display-sm font-semibold tracking-tight text-[var(--cpc-on-navy)]">
+                  InternFlow
+                </span>
+                <span className="mt-1 text-sm text-[var(--cpc-on-navy-muted)]">
+                  Cordova Public College
+                </span>
               </span>
             </Link>
-            <p className="mt-4 text-sm leading-relaxed text-[var(--cpc-on-navy-muted)]">
-              Internship deployment and monitoring for Cordova Public College, Cebu, Philippines.
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-[var(--cpc-on-navy-muted)]">
+              The college&rsquo;s internship deployment and monitoring portal,
+              connecting students, deans, company supervisors, and administrators
+              in one institutional record.
             </p>
           </div>
 
-          <nav aria-label="Footer">
-            <ul className="space-y-3">
-              {FOOTER_LINKS.map((link) => (
+          <nav aria-label="Explore" className="md:col-span-2">
+            <h2 className="font-serif text-base font-semibold text-[var(--cpc-on-navy)]">
+              Explore
+            </h2>
+            <ul className="mt-5 space-y-3">
+              {EXPLORE_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -44,12 +62,50 @@ export default function Footer() {
               ))}
             </ul>
           </nav>
+
+          <nav aria-label="Access" className="md:col-span-2">
+            <h2 className="font-serif text-base font-semibold text-[var(--cpc-on-navy)]">
+              Access
+            </h2>
+            <ul className="mt-5 space-y-3">
+              {ACCESS_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-[var(--cpc-on-navy-muted)] transition-colors hover:text-[var(--cpc-on-navy)] hover:underline"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="md:col-span-3">
+            <h2 className="font-serif text-base font-semibold text-[var(--cpc-on-navy)]">
+              College
+            </h2>
+            <address className="mt-5 text-sm leading-relaxed text-[var(--cpc-on-navy-muted)] not-italic">
+              Gabi, Cordova
+              <br />
+              Cebu, Philippines
+            </address>
+          </div>
         </div>
 
-        <div className="mt-10 h-px w-full bg-[var(--cpc-gold)]/40" />
-        <p className="mt-5 text-xs text-[var(--cpc-on-navy-muted)]">
-          &copy; {new Date().getFullYear()} Cordova Public College. All rights reserved.
-        </p>
+        <div className="mt-12 h-px w-full bg-[var(--cpc-gold)]/40" />
+        <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs leading-relaxed text-[var(--cpc-on-navy-muted)]">
+            &copy; {new Date().getFullYear()} Cordova Public College. All rights
+            reserved.
+          </p>
+          <Link
+            href="/#top"
+            className="self-start rounded-sm text-xs text-[var(--cpc-on-navy-muted)] transition-colors hover:text-[var(--cpc-on-navy)] hover:underline sm:self-auto"
+          >
+            Back to top
+          </Link>
+        </div>
       </div>
     </footer>
   )
