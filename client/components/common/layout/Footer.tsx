@@ -9,7 +9,9 @@ const EXPLORE_LINKS = [
 
 const ACCESS_LINKS = [
   { href: "/login", label: "Sign in" },
-  { href: "/signup/student", label: "Apply as a student" },
+  { href: "/signup/student", label: "Student application" },
+  { href: "/signup/dean", label: "Dean application" },
+  { href: "/signup/supervisor", label: "Company supervisor application" },
 ] as const
 
 /**

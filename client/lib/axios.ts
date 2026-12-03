@@ -54,7 +54,12 @@ const authEndpoints = [
 // Anonymous visitors may sit on these routes with no session at all. A
 // failed silent refresh there is normal and must not bounce them to /login.
 function isProtectedPath(pathname: string) {
-  return pathname !== "/" && pathname !== "/login" && !pathname.startsWith("/signup/")
+  return (
+    pathname !== "/" &&
+    pathname !== "/login" &&
+    pathname !== "/signup" &&
+    !pathname.startsWith("/signup/")
+  )
 }
 
 axiosInstance.interceptors.response.use(

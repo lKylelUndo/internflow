@@ -10,8 +10,8 @@ const NAV_LINKS = [
 
 /**
  * Public marketing header. Sticky on a solid light surface: crest and
- * wordmark left, section anchors plus sign-in and student application
- * entry points right. The crimson button is the one accent on the bar.
+ * wordmark left, section anchors plus sign-in and the general account
+ * chooser right. The crimson button is the one accent on the bar.
  */
 export default function Header() {
   return (
@@ -50,14 +50,14 @@ export default function Header() {
           </Link>
 
           <Link
-            href="/signup/student"
+            href="/signup"
             className={cn(
               buttonVariants({ size: "sm" }),
               "h-9 bg-[var(--cpc-crimson)] px-3.5 text-[var(--cpc-crimson-foreground)] hover:bg-[var(--cpc-crimson)]/90 sm:px-4"
             )}
           >
             <span className="sm:hidden">Apply</span>
-            <span className="hidden sm:inline">Apply as a student</span>
+            <span className="hidden sm:inline">Apply for an account</span>
           </Link>
         </nav>
       </div>

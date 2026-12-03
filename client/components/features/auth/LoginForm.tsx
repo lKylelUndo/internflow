@@ -105,13 +105,16 @@ export default function LoginForm() {
       </form>
 
       <p className="mt-6 text-sm text-[var(--cpc-slate)]">
-        Need an account?{" "}
+        New to InternFlow?{" "}
         <Link
-          href="/signup/student"
+          href="/signup"
           className="font-medium text-[var(--cpc-crimson)] hover:underline"
         >
-          Apply as a student
+          Create an account
         </Link>
+        <span className="mt-1.5 block leading-relaxed">
+          Student, dean, and company supervisor applications are available.
+        </span>
       </p>
     </div>
   )
