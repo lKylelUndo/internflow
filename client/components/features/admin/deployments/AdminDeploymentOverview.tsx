@@ -389,8 +389,8 @@ export function AdminDeploymentOverview() {
       </section>
 
       <section aria-label="Deployment filters" className="overflow-hidden rounded-xl border border-[var(--border)] bg-card">
-        <div className="border-b border-[var(--border)] bg-[var(--cpc-parchment)] px-4 py-3 sm:px-5">
-          <h2 className="text-xs font-semibold text-[var(--cpc-navy)]">Placement filters</h2>
+        <div className="border-b dashboard-header px-4 py-3 sm:px-5">
+          <h2 className="text-xs font-semibold text-[var(--cpc-on-navy)]">Placement filters</h2>
         </div>
         <form
           onSubmit={handleSearch}
@@ -575,16 +575,16 @@ export function AdminDeploymentOverview() {
         <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-card">
           <Table className="min-w-[74rem]">
             <TableHeader>
-              <TableRow className="bg-[var(--cpc-parchment)] hover:bg-[var(--cpc-parchment)]">
-                <TableHead className="min-w-[12.5rem] text-xs text-[var(--cpc-slate)]">Student</TableHead>
-                <TableHead className="min-w-[11rem] text-xs text-[var(--cpc-slate)]">Placement</TableHead>
-                <TableHead className="text-xs text-[var(--cpc-slate)]">Department</TableHead>
-                <TableHead className="min-w-[9.5rem] text-xs text-[var(--cpc-slate)]">Supervisor</TableHead>
-                <TableHead className="min-w-[6.5rem] text-xs text-[var(--cpc-slate)]">Period</TableHead>
-                <TableHead className="min-w-[6.5rem] text-xs text-[var(--cpc-slate)]">Hours</TableHead>
-                <TableHead className="min-w-[8rem] text-xs text-[var(--cpc-slate)]">Reports</TableHead>
-                <TableHead className="min-w-[6.5rem] text-xs text-[var(--cpc-slate)]">Evaluation</TableHead>
-                <TableHead className="min-w-[6.5rem] text-xs text-[var(--cpc-slate)]">Status</TableHead>
+              <TableRow className="dashboard-header dashboard-header-row">
+                <TableHead className="min-w-[12.5rem] text-xs text-[var(--cpc-on-navy-muted)]">Student</TableHead>
+                <TableHead className="min-w-[11rem] text-xs text-[var(--cpc-on-navy-muted)]">Placement</TableHead>
+                <TableHead className="text-xs text-[var(--cpc-on-navy-muted)]">Department</TableHead>
+                <TableHead className="min-w-[9.5rem] text-xs text-[var(--cpc-on-navy-muted)]">Supervisor</TableHead>
+                <TableHead className="min-w-[6.5rem] text-xs text-[var(--cpc-on-navy-muted)]">Period</TableHead>
+                <TableHead className="min-w-[6.5rem] text-xs text-[var(--cpc-on-navy-muted)]">Hours</TableHead>
+                <TableHead className="min-w-[8rem] text-xs text-[var(--cpc-on-navy-muted)]">Reports</TableHead>
+                <TableHead className="min-w-[6.5rem] text-xs text-[var(--cpc-on-navy-muted)]">Evaluation</TableHead>
+                <TableHead className="min-w-[6.5rem] text-xs text-[var(--cpc-on-navy-muted)]">Status</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

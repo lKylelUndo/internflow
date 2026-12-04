@@ -127,7 +127,7 @@ export function EvaluationSection({ deploymentId, reloadKey }: EvaluationSection
         </div>
       ) : isLoading ? (
         <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-card" aria-hidden="true">
-          <div className="border-b border-[var(--border)] bg-[var(--cpc-parchment)] px-5 py-5">
+          <div className="border-b dashboard-header px-5 py-5">
             <Skeleton className="h-3 w-24" />
             <Skeleton className="mt-3 h-8 w-20" />
           </div>
@@ -166,14 +166,14 @@ export function EvaluationSection({ deploymentId, reloadKey }: EvaluationSection
         </div>
       ) : (
         <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-card">
-          <div className="flex flex-col gap-3 border-b border-[var(--border)] bg-[var(--cpc-parchment)] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+          <div className="flex flex-col gap-3 border-b dashboard-header px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
             <div>
-              <p className="text-xs font-medium text-[var(--cpc-slate)]">Overall rating</p>
-              <p className="mt-1 font-serif text-3xl font-semibold tabular-nums text-[var(--cpc-navy)]">
-                {rating(evaluation.overallRating)} <span className="text-base font-normal text-[var(--cpc-slate)]">/ 5</span>
+              <p className="text-xs font-medium text-[var(--cpc-on-navy-muted)]">Overall rating</p>
+              <p className="mt-1 font-serif text-3xl font-semibold tabular-nums text-[var(--cpc-on-navy)]">
+                {rating(evaluation.overallRating)} <span className="text-base font-normal text-[var(--cpc-on-navy-muted)]">/ 5</span>
               </p>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-md border border-[var(--border)] px-2 py-1 text-xs font-medium text-[var(--cpc-navy)] sm:self-auto">
+            <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-md border border-[var(--cpc-on-navy)]/30 px-2 py-1 text-xs font-medium text-[var(--cpc-on-navy)] sm:self-auto">
               <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", STATUS_DOTS[evaluation.status])} aria-hidden="true" />
               {EVALUATION_STATUS_LABELS[evaluation.status]}
             </span>

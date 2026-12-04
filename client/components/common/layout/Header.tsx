@@ -16,7 +16,7 @@ const NAV_LINKS = [
 export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-background">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/#top" aria-label="InternFlow home" className="flex items-center gap-2.5 rounded-lg">
           <Logo size="sm" priority />
           <span className="flex flex-col leading-tight">
@@ -29,7 +29,7 @@ export default function Header() {
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="flex items-center gap-3 sm:gap-5">
+        <nav aria-label="Primary" className="flex items-center gap-3 sm:gap-6">
           <div className="hidden items-center gap-5 md:flex">
             {NAV_LINKS.map((link) => (
               <Link
@@ -53,7 +53,7 @@ export default function Header() {
             href="/signup"
             className={cn(
               buttonVariants({ size: "sm" }),
-              "h-9 bg-[var(--cpc-crimson)] px-3.5 text-[var(--cpc-crimson-foreground)] hover:bg-[var(--cpc-crimson)]/90 sm:px-4"
+              "h-10 bg-[var(--cpc-crimson)] px-3.5 text-[var(--cpc-crimson-foreground)] hover:bg-[var(--cpc-crimson)]/90 sm:px-5"
             )}
           >
             <span className="sm:hidden">Apply</span>

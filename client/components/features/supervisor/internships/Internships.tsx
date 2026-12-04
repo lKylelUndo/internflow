@@ -259,12 +259,12 @@ export function Internships() {
         <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-card">
           <Table className="min-w-[56rem]">
             <TableHeader>
-              <TableRow className="bg-[var(--cpc-parchment)] hover:bg-[var(--cpc-parchment)]">
-                <TableHead className="min-w-[18rem] text-xs text-[var(--cpc-slate)]">Title</TableHead>
-                <TableHead className="text-xs text-[var(--cpc-slate)]">Slots</TableHead>
-                <TableHead className="text-xs text-[var(--cpc-slate)]">Deadline</TableHead>
-                <TableHead className="text-xs text-[var(--cpc-slate)]">Status</TableHead>
-                <TableHead className="text-right text-xs text-[var(--cpc-slate)]">Actions</TableHead>
+              <TableRow className="dashboard-header dashboard-header-row">
+                <TableHead className="min-w-[18rem] text-xs text-[var(--cpc-on-navy-muted)]">Title</TableHead>
+                <TableHead className="text-xs text-[var(--cpc-on-navy-muted)]">Slots</TableHead>
+                <TableHead className="text-xs text-[var(--cpc-on-navy-muted)]">Deadline</TableHead>
+                <TableHead className="text-xs text-[var(--cpc-on-navy-muted)]">Status</TableHead>
+                <TableHead className="text-right text-xs text-[var(--cpc-on-navy-muted)]">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

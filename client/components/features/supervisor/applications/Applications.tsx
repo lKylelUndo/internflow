@@ -160,13 +160,13 @@ export function Applications() {
         <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-card">
           <Table className="min-w-[64rem]">
             <TableHeader>
-              <TableRow className="bg-[var(--cpc-parchment)] hover:bg-[var(--cpc-parchment)]">
-                <TableHead className="min-w-[14rem] text-xs text-[var(--cpc-slate)]">Student</TableHead>
-                <TableHead className="min-w-[14rem] text-xs text-[var(--cpc-slate)]">Internship</TableHead>
-                <TableHead className="min-w-[12rem] text-xs text-[var(--cpc-slate)]">Company</TableHead>
-                <TableHead className="text-xs text-[var(--cpc-slate)]">Status</TableHead>
-                <TableHead className="text-xs text-[var(--cpc-slate)]">Submitted</TableHead>
-                <TableHead className="text-right text-xs text-[var(--cpc-slate)]">Actions</TableHead>
+              <TableRow className="dashboard-header dashboard-header-row">
+                <TableHead className="min-w-[14rem] text-xs text-[var(--cpc-on-navy-muted)]">Student</TableHead>
+                <TableHead className="min-w-[14rem] text-xs text-[var(--cpc-on-navy-muted)]">Internship</TableHead>
+                <TableHead className="min-w-[12rem] text-xs text-[var(--cpc-on-navy-muted)]">Company</TableHead>
+                <TableHead className="text-xs text-[var(--cpc-on-navy-muted)]">Status</TableHead>
+                <TableHead className="text-xs text-[var(--cpc-on-navy-muted)]">Submitted</TableHead>
+                <TableHead className="text-right text-xs text-[var(--cpc-on-navy-muted)]">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

@@ -433,14 +433,14 @@ export function Progress() {
         <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-card">
           <Table className="min-w-[68rem]">
             <TableHeader>
-              <TableRow className="bg-[var(--cpc-parchment)] hover:bg-[var(--cpc-parchment)]">
-                <TableHead className="min-w-[13rem] text-xs text-[var(--cpc-slate)]">Student</TableHead>
-                <TableHead className="min-w-[12rem] text-xs text-[var(--cpc-slate)]">Placement</TableHead>
-                <TableHead className="min-w-[11rem] text-xs text-[var(--cpc-slate)]">Supervisor</TableHead>
-                <TableHead className="min-w-[10rem] text-xs text-[var(--cpc-slate)]">Hours</TableHead>
-                <TableHead className="min-w-[11rem] text-xs text-[var(--cpc-slate)]">Reports</TableHead>
-                <TableHead className="min-w-[8rem] text-xs text-[var(--cpc-slate)]">Evaluation</TableHead>
-                <TableHead className="min-w-[7rem] text-right text-xs text-[var(--cpc-slate)]">Action</TableHead>
+              <TableRow className="dashboard-header dashboard-header-row">
+                <TableHead className="min-w-[13rem] text-xs text-[var(--cpc-on-navy-muted)]">Student</TableHead>
+                <TableHead className="min-w-[12rem] text-xs text-[var(--cpc-on-navy-muted)]">Placement</TableHead>
+                <TableHead className="min-w-[11rem] text-xs text-[var(--cpc-on-navy-muted)]">Supervisor</TableHead>
+                <TableHead className="min-w-[10rem] text-xs text-[var(--cpc-on-navy-muted)]">Hours</TableHead>
+                <TableHead className="min-w-[11rem] text-xs text-[var(--cpc-on-navy-muted)]">Reports</TableHead>
+                <TableHead className="min-w-[8rem] text-xs text-[var(--cpc-on-navy-muted)]">Evaluation</TableHead>
+                <TableHead className="min-w-[7rem] text-right text-xs text-[var(--cpc-on-navy-muted)]">Action</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

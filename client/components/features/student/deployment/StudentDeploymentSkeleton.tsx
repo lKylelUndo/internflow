@@ -15,10 +15,10 @@ export function StudentDeploymentSkeleton() {
       </div>
 
       <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-card">
-        <div className="border-b border-[var(--border)] bg-[var(--cpc-parchment)] px-5 py-5">
-          <div className="h-3 w-28 rounded bg-[var(--muted)]" />
-          <div className="mt-3 h-6 w-56 max-w-full rounded-md bg-[var(--muted)]" />
-          <div className="mt-2 h-4 w-40 max-w-full rounded bg-[var(--muted)]" />
+        <div className="border-b dashboard-header px-5 py-5">
+          <div className="h-3 w-28 rounded bg-[var(--cpc-on-navy)]/25" />
+          <div className="mt-3 h-6 w-56 max-w-full rounded-md bg-[var(--cpc-on-navy)]/25" />
+          <div className="mt-2 h-4 w-40 max-w-full rounded bg-[var(--cpc-on-navy)]/25" />
         </div>
         <div className="grid gap-6 p-5 lg:grid-cols-[1fr_17rem]">
           <div className="grid gap-5 sm:grid-cols-2">
@@ -63,8 +63,8 @@ export function StudentDeploymentSkeleton() {
       ))}
 
       <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-card">
-        <div className="border-b border-[var(--border)] bg-[var(--cpc-parchment)] px-5 py-4">
-          <div className="h-5 w-48 rounded-md bg-[var(--muted)]" />
+        <div className="border-b dashboard-header px-5 py-4">
+          <div className="h-5 w-48 rounded-md bg-[var(--cpc-on-navy)]/25" />
         </div>
         <div className="space-y-4 p-5">
           <div className="h-3 w-24 rounded bg-[var(--muted)]" />

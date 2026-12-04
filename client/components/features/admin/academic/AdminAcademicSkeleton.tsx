@@ -34,7 +34,7 @@ export function AdminAcademicSkeleton() {
       <div className="space-y-5">
         {CARDS.map((card) => (
           <section key={card} className="overflow-hidden rounded-xl border border-[var(--border)] bg-card">
-            <div className="flex flex-col gap-4 border-b border-[var(--border)] bg-[var(--cpc-parchment)] px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6 sm:px-5">
+            <div className="flex flex-col gap-4 border-b dashboard-header px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6 sm:px-5">
               <div className="min-w-0 space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <Skeleton className="h-6 w-12" />

@@ -64,8 +64,8 @@ function LedgerRow({ label, detail, value, accent = false, href }: LedgerRowProp
 function LedgerGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="overflow-hidden rounded-xl border border-[var(--border)] bg-card">
-      <div className="border-b border-[var(--border)] bg-[var(--cpc-parchment)] px-5 py-4">
-        <h3 className="font-serif text-base font-semibold tracking-tight text-[var(--cpc-navy)]">
+      <div className="border-b dashboard-header px-5 py-4">
+        <h3 className="font-serif text-base font-semibold tracking-tight text-[var(--cpc-on-navy)]">
           {title}
         </h3>
       </div>
@@ -95,8 +95,8 @@ function AdminStatsSkeleton() {
 
       {LEDGER_SKELETON.map((rows, group) => (
         <div key={group} className="overflow-hidden rounded-xl border border-[var(--border)] bg-card">
-          <div className="h-12 bg-[var(--cpc-parchment)] px-5 py-4">
-            <div className="h-4 w-32 rounded bg-[var(--muted)]" />
+          <div className="h-12 dashboard-header px-5 py-4">
+            <div className="h-4 w-32 rounded bg-[var(--cpc-on-navy)]/25" />
           </div>
           <div className="px-5">
             {Array.from({ length: rows }).map((_, row) => (

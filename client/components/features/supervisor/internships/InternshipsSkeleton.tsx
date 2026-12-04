@@ -31,9 +31,9 @@ export function InternshipsSkeleton() {
 
       <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-card">
         <div className="min-w-[56rem]">
-          <div className="grid grid-cols-5 gap-4 border-b border-[var(--border)] bg-[var(--cpc-parchment)] px-4 py-3">
+          <div className="grid grid-cols-5 gap-4 border-b dashboard-header px-4 py-3">
             {COLUMNS.map((column) => (
-              <div key={column.key} className={`h-3 ${column.width} rounded bg-[var(--muted)]`} />
+              <div key={column.key} className={`h-3 ${column.width} rounded bg-[var(--cpc-on-navy)]/25`} />
             ))}
           </div>
           {ROWS.map((row) => (

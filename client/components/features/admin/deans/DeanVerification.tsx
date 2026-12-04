@@ -250,13 +250,13 @@ export function DeanVerification() {
         <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-card">
           <Table className="min-w-[52rem]">
             <TableHeader>
-              <TableRow className="bg-[var(--cpc-parchment)] hover:bg-[var(--cpc-parchment)]">
-                <TableHead className="min-w-[16rem] text-xs text-[var(--cpc-slate)]">Dean</TableHead>
-                <TableHead className="text-xs text-[var(--cpc-slate)]">Department</TableHead>
-                <TableHead className="text-xs text-[var(--cpc-slate)]">Contact</TableHead>
-                <TableHead className="text-xs text-[var(--cpc-slate)]">Applied</TableHead>
-                <TableHead className="text-xs text-[var(--cpc-slate)]">Status</TableHead>
-                <TableHead className="text-right text-xs text-[var(--cpc-slate)]">Actions</TableHead>
+              <TableRow className="dashboard-header dashboard-header-row">
+                <TableHead className="min-w-[16rem] text-xs text-[var(--cpc-on-navy-muted)]">Dean</TableHead>
+                <TableHead className="text-xs text-[var(--cpc-on-navy-muted)]">Department</TableHead>
+                <TableHead className="text-xs text-[var(--cpc-on-navy-muted)]">Contact</TableHead>
+                <TableHead className="text-xs text-[var(--cpc-on-navy-muted)]">Applied</TableHead>
+                <TableHead className="text-xs text-[var(--cpc-on-navy-muted)]">Status</TableHead>
+                <TableHead className="text-right text-xs text-[var(--cpc-on-navy-muted)]">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

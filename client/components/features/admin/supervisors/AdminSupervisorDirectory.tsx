@@ -255,8 +255,8 @@ export function AdminSupervisorDirectory() {
       </header>
 
       <section aria-label="Supervisor directory filters" className="overflow-hidden rounded-xl border border-[var(--border)] bg-card">
-        <div className="border-b border-[var(--border)] bg-[var(--cpc-parchment)] px-4 py-3 sm:px-5">
-          <h2 className="text-xs font-semibold text-[var(--cpc-navy)]">Directory filters</h2>
+        <div className="border-b dashboard-header px-4 py-3 sm:px-5">
+          <h2 className="text-xs font-semibold text-[var(--cpc-on-navy)]">Directory filters</h2>
         </div>
         <form
           onSubmit={handleSearch}
@@ -441,13 +441,13 @@ export function AdminSupervisorDirectory() {
         <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-card">
           <Table className="min-w-[70rem]">
             <TableHeader>
-              <TableRow className="bg-[var(--cpc-parchment)] hover:bg-[var(--cpc-parchment)]">
-                <TableHead className="min-w-[16rem] text-xs text-[var(--cpc-slate)]">Supervisor</TableHead>
-                <TableHead className="text-xs text-[var(--cpc-slate)]">Company</TableHead>
-                <TableHead className="text-xs text-[var(--cpc-slate)]">Department</TableHead>
-                <TableHead className="text-xs text-[var(--cpc-slate)]">Contact</TableHead>
-                <TableHead className="text-xs text-[var(--cpc-slate)]">Added</TableHead>
-                <TableHead className="text-xs text-[var(--cpc-slate)]">Status</TableHead>
+              <TableRow className="dashboard-header dashboard-header-row">
+                <TableHead className="min-w-[16rem] text-xs text-[var(--cpc-on-navy-muted)]">Supervisor</TableHead>
+                <TableHead className="text-xs text-[var(--cpc-on-navy-muted)]">Company</TableHead>
+                <TableHead className="text-xs text-[var(--cpc-on-navy-muted)]">Department</TableHead>
+                <TableHead className="text-xs text-[var(--cpc-on-navy-muted)]">Contact</TableHead>
+                <TableHead className="text-xs text-[var(--cpc-on-navy-muted)]">Added</TableHead>
+                <TableHead className="text-xs text-[var(--cpc-on-navy-muted)]">Status</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

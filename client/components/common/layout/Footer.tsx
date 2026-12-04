@@ -15,14 +15,14 @@ const ACCESS_LINKS = [
 ] as const
 
 /**
- * Public institutional footer on the navy field. The college identity carries
- * the block; Explore and Access stay quiet beside it. Only links that resolve.
- * Not rendered on auth pages.
+ * Public institutional footer on a strong CPC-blue field. The college identity
+ * carries the block; Explore and Access stay quiet beside it. Only links that
+ * resolve. Not rendered on auth pages.
  */
 export default function Footer() {
   return (
-    <footer className="navy-surface border-t border-[var(--cpc-gold-line)]">
-      <div className="mx-auto max-w-7xl px-6 pt-14 pb-8 sm:pt-16">
+    <footer className="navy-surface border-t-2 border-[var(--cpc-gold-line)]">
+      <div className="mx-auto max-w-7xl px-6 pt-16 pb-8 sm:px-8 sm:pt-20">
         <div className="grid gap-12 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-5">
             <Link
@@ -32,7 +32,7 @@ export default function Footer() {
             >
               <Logo size="md" badge />
               <span className="flex flex-col leading-tight">
-                <span className="font-serif text-display-sm font-semibold tracking-tight text-[var(--cpc-on-navy)]">
+                <span className="font-serif text-display-md font-semibold tracking-tight text-[var(--cpc-on-navy)]">
                   InternFlow
                 </span>
                 <span className="mt-1 text-sm text-[var(--cpc-on-navy-muted)]">

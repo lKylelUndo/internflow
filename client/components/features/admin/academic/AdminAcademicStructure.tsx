@@ -356,23 +356,23 @@ export function AdminAcademicStructure() {
                 const counts = department._count
                 return (
                   <section key={department.id} aria-label={`${department.name} department`} className="overflow-hidden rounded-xl border border-[var(--border)] bg-card">
-                    <div className="flex flex-col gap-4 border-b border-[var(--border)] bg-[var(--cpc-parchment)] px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6 sm:px-5">
+                    <div className="flex flex-col gap-4 border-b dashboard-header px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6 sm:px-5">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="inline-flex shrink-0 items-center rounded-md border border-[var(--cpc-gold-line)] bg-card px-2 py-1 text-xs font-semibold tracking-wide text-[var(--cpc-navy)]">
+                          <span className="inline-flex shrink-0 items-center rounded-md border border-[var(--cpc-gold)] bg-[var(--cpc-on-navy)]/10 px-2 py-1 text-xs font-semibold tracking-wide text-[var(--cpc-on-navy)]">
                             {department.code}
                           </span>
-                          <h2 className="break-words font-serif text-display-sm font-semibold tracking-tight text-[var(--cpc-navy)]">
+                          <h2 className="break-words font-serif text-display-sm font-semibold tracking-tight text-[var(--cpc-on-navy)]">
                             {department.name}
                           </h2>
                         </div>
-                        <dl className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--cpc-slate)]">
-                          <div className="flex gap-1"><dt>Programs</dt><dd className="font-semibold text-[var(--cpc-navy)]">{count(programs.length)}</dd></div>
-                          <div className="flex gap-1"><dt>Deans</dt><dd className="font-semibold text-[var(--cpc-navy)]">{count(counts.deanProfiles)}</dd></div>
-                          <div className="flex gap-1"><dt>Students</dt><dd className="font-semibold text-[var(--cpc-navy)]">{count(counts.studentProfiles)}</dd></div>
-                          <div className="flex gap-1"><dt>Companies</dt><dd className="font-semibold text-[var(--cpc-navy)]">{count(counts.companies)}</dd></div>
-                          <div className="flex gap-1"><dt>Deployments</dt><dd className="font-semibold text-[var(--cpc-navy)]">{count(counts.deployments)}</dd></div>
-                          <div className="flex gap-1"><dt>Requirements</dt><dd className="font-semibold text-[var(--cpc-navy)]">{count(counts.ojtRequirements)}</dd></div>
+                        <dl className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--cpc-on-navy-muted)]">
+                          <div className="flex gap-1"><dt>Programs</dt><dd className="font-semibold text-[var(--cpc-on-navy)]">{count(programs.length)}</dd></div>
+                          <div className="flex gap-1"><dt>Deans</dt><dd className="font-semibold text-[var(--cpc-on-navy)]">{count(counts.deanProfiles)}</dd></div>
+                          <div className="flex gap-1"><dt>Students</dt><dd className="font-semibold text-[var(--cpc-on-navy)]">{count(counts.studentProfiles)}</dd></div>
+                          <div className="flex gap-1"><dt>Companies</dt><dd className="font-semibold text-[var(--cpc-on-navy)]">{count(counts.companies)}</dd></div>
+                          <div className="flex gap-1"><dt>Deployments</dt><dd className="font-semibold text-[var(--cpc-on-navy)]">{count(counts.deployments)}</dd></div>
+                          <div className="flex gap-1"><dt>Requirements</dt><dd className="font-semibold text-[var(--cpc-on-navy)]">{count(counts.ojtRequirements)}</dd></div>
                         </dl>
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
@@ -382,7 +382,7 @@ export function AdminAcademicStructure() {
                           variant="outline"
                           disabled={busyKey !== null}
                           onClick={() => openProgramCreate(department)}
-                          className="border-[var(--cpc-navy)]/30 text-[var(--cpc-navy)]"
+                          className="header-outline-button"
                         >
                           <Plus aria-hidden="true" />
                           Add program
@@ -393,7 +393,7 @@ export function AdminAcademicStructure() {
                           variant="outline"
                           disabled={busyKey !== null}
                           onClick={() => openDepartmentEdit(department)}
-                          className="border-[var(--cpc-navy)]/30 text-[var(--cpc-navy)]"
+                          className="header-outline-button"
                         >
                           <Pencil aria-hidden="true" />
                           Edit department
@@ -405,7 +405,7 @@ export function AdminAcademicStructure() {
                           disabled={blocked || busyKey !== null}
                           title={blocked ? "Only empty departments can be removed." : undefined}
                           onClick={() => setDeleteTarget({ kind: "department", department })}
-                          className="border-[var(--cpc-crimson)]/40 text-[var(--cpc-crimson)] hover:bg-[var(--cpc-crimson)]/10 hover:text-[var(--cpc-crimson)]"
+                          className="header-destructive"
                         >
                           <Trash2 aria-hidden="true" />
                           Delete department

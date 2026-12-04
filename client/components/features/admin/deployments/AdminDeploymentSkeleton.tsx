@@ -41,7 +41,7 @@ export function AdminDeploymentSkeleton() {
       </div>
 
       <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-card">
-        <div className="h-10 border-b border-[var(--border)] bg-[var(--cpc-parchment)]" />
+        <div className="h-10 border-b dashboard-header" />
         <div className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:p-5 xl:grid-cols-4">
           {[0, 1, 2, 3].map((field) => (
             <div key={field} className="space-y-2">
@@ -56,7 +56,7 @@ export function AdminDeploymentSkeleton() {
 
       <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-card">
         <div className="min-w-[88rem]">
-          <div className="grid grid-cols-9 gap-4 border-b border-[var(--border)] bg-[var(--cpc-parchment)] px-4 py-3">
+          <div className="grid grid-cols-9 gap-4 border-b dashboard-header px-4 py-3">
             {["Student", "Placement", "Department", "Supervisor", "Period", "Hours", "Reports", "Evaluation", "Status"].map((column) => (
               <Skeleton key={column} className="h-3 w-24 max-w-full" />
             ))}

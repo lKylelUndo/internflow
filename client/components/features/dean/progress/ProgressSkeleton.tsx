@@ -48,7 +48,7 @@ export function ProgressSkeleton() {
 
       <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-card">
         <div className="min-w-[68rem]">
-          <div className="grid grid-cols-7 gap-4 border-b border-[var(--border)] bg-[var(--cpc-parchment)] px-4 py-3">
+          <div className="grid grid-cols-7 gap-4 border-b dashboard-header px-4 py-3">
             {TABLE_COLUMNS.map((column) => (
               <Skeleton key={column} className="h-3 w-24 max-w-full" />
             ))}

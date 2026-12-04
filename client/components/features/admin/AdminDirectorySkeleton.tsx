@@ -28,7 +28,7 @@ export function AdminDirectorySkeleton({
       </div>
 
       <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-card">
-        <div className="h-10 border-b border-[var(--border)] bg-[var(--cpc-parchment)]" />
+        <div className="h-10 border-b dashboard-header" />
         <div className={`grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:p-5 ${filterCount === 4 ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}>
           {Array.from({ length: filterCount }).map((_, index) => (
             <div key={index} className="space-y-2">
@@ -43,7 +43,7 @@ export function AdminDirectorySkeleton({
 
       <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-card">
         <div className="min-w-[66rem]">
-          <div className="grid grid-cols-6 gap-4 border-b border-[var(--border)] bg-[var(--cpc-parchment)] px-4 py-3">
+          <div className="grid grid-cols-6 gap-4 border-b dashboard-header px-4 py-3">
             {columns.map((column) => (
               <Skeleton key={column} className="h-3 w-24 max-w-full" />
             ))}

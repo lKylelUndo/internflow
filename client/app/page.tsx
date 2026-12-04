@@ -1,7 +1,17 @@
 import Link from "next/link"
+import {
+  ArrowRight,
+  Building2,
+  ClipboardCheck,
+  FileText,
+  GraduationCap,
+  Landmark,
+  UserCog,
+  type LucideIcon,
+} from "lucide-react"
 import Header from "@/components/common/layout/Header"
 import Footer from "@/components/common/layout/Footer"
-import Logo from "@/components/common/layout/Logo"
+import PlacementRecord from "./placement-record"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { Metadata } from "next"
@@ -15,139 +25,88 @@ export const metadata: Metadata = {
   },
 }
 
-const STEPS = [
+/* Four steps in their real order, with the role that signs each one off. */
+const STEPS: {
+  title: string
+  body: string
+  signOff: string
+  icon: LucideIcon
+}[] = [
   {
     title: "Apply",
     body: "Students submit their application with their student number, year level, program, and contact details.",
+    signOff: "Student",
+    icon: FileText,
   },
   {
     title: "Verify",
     body: "The dean reviews the application and confirms eligibility before any placement moves forward.",
+    signOff: "Dean",
+    icon: ClipboardCheck,
   },
   {
     title: "Deploy",
     body: "Approved students are placed with a partner company and assigned a company supervisor.",
+    signOff: "Administrator",
+    icon: Building2,
   },
   {
     title: "Monitor",
     body: "Supervisors evaluate the intern through the deployment while administrators keep the workspace in order.",
+    signOff: "Supervisor",
+    icon: Landmark,
   },
-] as const
+]
 
-const ROLES = [
+const ROLES: {
+  title: string
+  summary: string
+  href: string
+  action: string
+  administrator?: boolean
+  icon: LucideIcon
+}[] = [
   {
-    key: "student",
     title: "Student",
     summary: "Apply for a placement, track your status, and keep internship hours on your college record.",
+    href: "/signup/student",
+    action: "Apply",
+    icon: GraduationCap,
   },
   {
-    key: "dean",
     title: "Dean",
     summary: "Verify eligibility and oversee the college side of each deployment.",
+    href: "/signup/dean",
+    action: "Apply",
+    icon: ClipboardCheck,
   },
   {
-    key: "supervisor",
     title: "Company supervisor",
     summary: "Host interns, guide them through the placement, and record your evaluation.",
+    href: "/signup/supervisor",
+    action: "Apply",
+    icon: Building2,
   },
   {
-    key: "admin",
     title: "Administrator",
     summary: "Manage accounts, departments, programs, and workspace settings.",
+    href: "/login",
+    action: "Sign in",
+    administrator: true,
+    icon: UserCog,
   },
+]
+
+/* Pale CPC blue wash for the process band and small role tiles. */
+const BLUE_BAND = "var(--cpc-parchment)"
+const BLUE_TILE = "var(--cpc-parchment)"
+
+/* Counts already true of the system: four steps, four roles, one record. */
+const SUMMARY = [
+  { value: "4", label: "steps" },
+  { value: "4", label: "roles" },
+  { value: "1", label: "record" },
 ] as const
-
-/* The handoffs the system actually records. Role and stage labels only —
-   no names, dates, numbers, statuses, or results are invented. */
-const PLACEMENT_RECORD = [
-  {
-    role: "Student",
-    stage: "Application",
-    action: "Submits the placement application",
-  },
-  {
-    role: "Dean",
-    stage: "Eligibility",
-    action: "Verifies eligibility before placement",
-  },
-  {
-    role: "Administrator",
-    stage: "Deployment",
-    action: "Oversees deployments and account access",
-  },
-  {
-    role: "Company supervisor",
-    stage: "Evaluation",
-    action: "Records the on-site evaluation",
-  },
-] as const
-
-/**
- * Hero visual: the placement record itself, drawn as an institutional
- * document. Crest letterhead, a gold hairline, then a register of the four
- * real handoffs carried by a gold timeline. No invented figures, no data.
- */
-function PlacementDiagram() {
-  return (
-    <div className="navy-surface rounded-2xl border border-[var(--cpc-gold-line)] px-6 py-7 sm:px-8 sm:py-9">
-      <div className="flex items-center gap-4">
-        <Logo size="md" badge />
-        <div className="min-w-0">
-          <p className="font-serif text-base font-semibold leading-snug text-[var(--cpc-on-navy)] sm:text-lg">
-            Cordova Public College
-          </p>
-          <p className="mt-1 text-xs leading-snug text-[var(--cpc-on-navy-muted)]">
-            Internship deployment and monitoring
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-7 h-px w-full bg-[var(--cpc-gold)]/70" />
-
-      <h2 className="mt-7 font-serif text-display-sm font-semibold tracking-tight text-[var(--cpc-on-navy)]">
-        Placement record
-      </h2>
-      <p className="mt-2 text-sm leading-relaxed text-[var(--cpc-on-navy-muted)]">
-        Four roles, one record, from application to completion.
-      </p>
-
-      <ol className="mt-8">
-        {PLACEMENT_RECORD.map((entry, index) => (
-          <li key={entry.role} className="relative grid grid-cols-[0.75rem_1fr] gap-x-4 pb-6 last:pb-0">
-            {index < PLACEMENT_RECORD.length - 1 && (
-              <span
-                aria-hidden="true"
-                className="absolute top-4 bottom-0 left-[5.5px] w-px bg-[var(--cpc-gold)]/60"
-              />
-            )}
-            <span
-              aria-hidden="true"
-              className="relative z-10 mt-[5px] h-3 w-3 rounded-full border border-[var(--cpc-gold)] bg-[var(--cpc-navy-field)]"
-            />
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-              <div className="min-w-0">
-                <p className="text-sm font-medium leading-snug text-[var(--cpc-on-navy)]">
-                  {entry.role}
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-[var(--cpc-on-navy-muted)]">
-                  {entry.action}
-                </p>
-              </div>
-              <p className="shrink-0 font-serif text-sm leading-snug text-[var(--cpc-gold)] sm:text-right">
-                {entry.stage}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ol>
-
-      <div className="mt-8 h-px w-full bg-[var(--cpc-gold)]/40" />
-      <p className="mt-5 font-serif text-sm leading-relaxed text-[var(--cpc-on-navy-muted)]">
-        Every sign-off stays with the placement.
-      </p>
-    </div>
-  )
-}
 
 export default function Page() {
   return (
@@ -155,12 +114,12 @@ export default function Page() {
       <Header />
 
       <main className="flex-1">
-        {/* Hero — asymmetric two-column: copy left, the system drawn right. */}
-        <section className="mx-auto max-w-7xl px-6 pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-28">
-          <div className="animate-hero-in grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        {/* Hero — asymmetric two columns: the promise left, the record right. */}
+        <section className="mx-auto max-w-7xl px-6 pt-14 pb-20 sm:pt-16 lg:pt-20 lg:pb-28">
+          <div className="animate-hero-in grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
               <div className="h-px w-16 bg-[var(--cpc-gold)]" />
-              <h1 className="mt-5 font-serif text-display-md font-semibold tracking-tight text-[var(--cpc-navy)] text-balance sm:text-display-lg lg:text-display-xl xl:text-display-2xl">
+              <h1 className="mt-6 font-serif text-[2.6rem] leading-[1.08] tracking-[-0.025em] text-[var(--cpc-navy)] text-balance sm:text-[3.25rem] lg:text-[3.75rem] xl:text-[4.25rem]">
                 From application to completion, every internship hour accounted
                 for.
               </h1>
@@ -168,38 +127,51 @@ export default function Page() {
                 Students apply, deans verify eligibility, and company supervisors
                 evaluate interns on site.
               </p>
+
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link
-                  href="/signup/student"
+                  href="/signup"
                   className={cn(
                     buttonVariants({ size: "lg" }),
-                    "h-11 bg-[var(--cpc-crimson)] px-6 text-sm text-[var(--cpc-crimson-foreground)] hover:bg-[var(--cpc-crimson)]/90"
+                    "h-12 bg-[var(--cpc-crimson)] px-7 text-sm font-medium text-[var(--cpc-crimson-foreground)] hover:bg-[var(--cpc-crimson)]/90"
                   )}
                 >
-                  Apply as a student
+                  Apply for an account
                 </Link>
                 <Link
                   href="/login"
                   className={cn(
                     buttonVariants({ variant: "outline", size: "lg" }),
-                    "h-11 border-[var(--cpc-navy)]/30 px-6 text-sm text-[var(--cpc-navy)] hover:bg-[var(--cpc-navy)] hover:text-[var(--cpc-navy-foreground)]"
+                    "h-12 border-[var(--cpc-navy)]/30 bg-card px-7 text-sm font-medium text-[var(--cpc-navy)] hover:bg-[var(--cpc-navy)] hover:text-[var(--cpc-navy-foreground)]"
                   )}
                 >
-                  Sign in
+                  Sign in to portal
                 </Link>
               </div>
+
+              <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4 border-t border-[var(--border)] pt-6 sm:gap-x-12">
+                {SUMMARY.map((item) => (
+                  <div key={item.label} className="flex items-baseline gap-2">
+                    <dt className="font-serif text-2xl font-semibold leading-none text-[var(--cpc-navy)]">
+                      {item.value}
+                    </dt>
+                    <dd className="text-sm text-[var(--cpc-slate)]">{item.label}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
 
             <div className="lg:col-span-5">
-              <PlacementDiagram />
+              <PlacementRecord />
             </div>
           </div>
         </section>
 
-        {/* Process — a genuine four-step sequence on a gold timeline. */}
+        {/* Process — four real steps, each with the role that signs it off. */}
         <section
           id="how-it-works"
-          className="scroll-mt-20 border-y border-[var(--border)] bg-[var(--cpc-parchment)] py-16 sm:py-20 lg:py-24"
+          className="scroll-mt-20 border-y border-[var(--border)] py-20 sm:py-24 lg:py-28"
+          style={{ backgroundColor: BLUE_BAND }}
         >
           <div className="mx-auto max-w-7xl px-6">
             <div className="max-w-2xl">
@@ -213,64 +185,104 @@ export default function Page() {
               </p>
             </div>
 
-            <ol className="relative mt-12 grid gap-10 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-12 lg:grid-cols-4 lg:gap-x-8">
-              {STEPS.map((step, index) => (
-                <li key={step.title} className="relative">
-                  {index < STEPS.length - 1 && (
-                    <>
-                      <span
+            <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {STEPS.map((step, index) => {
+                const StepIcon = step.icon
+                return (
+                  <li
+                    key={step.title}
+                    className="flex h-full flex-col rounded-xl border border-[var(--border)] bg-card p-6 shadow-sm"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--cpc-gold)] bg-[var(--cpc-parchment)] font-serif text-sm font-semibold text-[var(--cpc-navy)]">
+                        {index + 1}
+                      </span>
+                      <StepIcon
+                        className="h-5 w-5 text-[var(--cpc-navy)]"
                         aria-hidden="true"
-                        className="absolute top-11 -bottom-10 left-[1.375rem] w-px bg-[var(--cpc-gold)]/55 sm:hidden"
                       />
-                      <span
-                        aria-hidden="true"
-                        className="absolute top-[1.375rem] -right-8 left-11 hidden h-px bg-[var(--cpc-gold)]/55 lg:block"
-                      />
-                    </>
-                  )}
-                  <span className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--cpc-gold)] bg-[var(--cpc-parchment)] font-serif text-base font-semibold text-[var(--cpc-navy)]">
-                    {index + 1}
-                  </span>
-                  <h3 className="mt-5 font-serif text-display-sm font-semibold tracking-tight text-[var(--cpc-navy)]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--cpc-slate)]">
-                    {step.body}
-                  </p>
-                </li>
-              ))}
+                    </div>
+                    <h3 className="mt-7 font-serif text-xl font-semibold tracking-tight text-[var(--cpc-navy)]">
+                      {step.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-[var(--cpc-slate)]">
+                      {step.body}
+                    </p>
+                    <div className="mt-auto pt-7">
+                      <div className="h-px w-10 bg-[var(--cpc-gold)]" />
+                      <p className="mt-3 text-xs font-medium text-[var(--cpc-navy)]">
+                        Sign-off: {step.signOff}
+                      </p>
+                    </div>
+                  </li>
+                )
+              })}
             </ol>
           </div>
         </section>
 
-        {/* Roles — editorial list, not a card grid; no repeated per-role links. */}
-        <section id="who-it-serves" className="scroll-mt-20 py-16 sm:py-20 lg:py-24">
+        {/* Roles — editorial rows: blue icon tile, name, purpose, real action. */}
+        <section id="who-it-serves" className="scroll-mt-20 py-20 sm:py-24 lg:py-28">
           <div className="mx-auto max-w-7xl px-6">
-            <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="grid gap-12 lg:grid-cols-12 lg:gap-20">
               <div className="lg:col-span-4">
                 <div className="h-px w-16 bg-[var(--cpc-gold)]" />
                 <h2 className="mt-5 font-serif text-display-md font-semibold tracking-tight text-[var(--cpc-navy)] sm:text-display-lg">
                   Who it serves
                 </h2>
                 <p className="mt-4 max-w-sm text-base leading-relaxed text-[var(--cpc-slate)]">
-                  Four roles, one record.
+                  Four roles, one record, from application to completion.
                 </p>
+                <Link
+                  href="/signup"
+                  className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-[var(--cpc-crimson)] transition-colors hover:underline"
+                >
+                  Apply for an account
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </div>
 
-              <ul className="lg:col-span-8">
-                {ROLES.map((role) => (
-                  <li
-                    key={role.key}
-                    className="border-t border-[var(--border)] py-7 first:border-t-0 first:pt-0"
-                  >
-                    <h3 className="font-serif text-display-sm font-semibold tracking-tight text-[var(--cpc-navy)]">
-                      {role.title}
-                    </h3>
-                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--cpc-slate)] sm:text-base">
-                      {role.summary}
-                    </p>
-                  </li>
-                ))}
+              <ul className="border-t border-[var(--border)] lg:col-span-8">
+                {ROLES.map((role) => {
+                  const RoleIcon = role.icon
+                  return (
+                    <li
+                      key={role.title}
+                      className="flex flex-col gap-4 border-b border-[var(--border)] py-7 sm:flex-row sm:items-start sm:gap-6"
+                    >
+                      <span
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[var(--cpc-navy)]"
+                        style={{ backgroundColor: BLUE_TILE }}
+                      >
+                        <RoleIcon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <h3 className="font-serif text-xl font-semibold tracking-tight text-[var(--cpc-navy)]">
+                          {role.title}
+                        </h3>
+                        <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--cpc-slate)]">
+                          {role.summary}
+                        </p>
+                      </div>
+                      <Link
+                        href={role.href}
+                        aria-label={
+                          role.administrator
+                            ? "Sign in to the administrator workspace"
+                            : `Apply as ${role.title.toLowerCase()}`
+                        }
+                        className={cn(
+                          "self-start whitespace-nowrap text-sm font-medium transition-colors",
+                          role.administrator
+                            ? "text-[var(--cpc-navy)] hover:text-[var(--cpc-crimson)]"
+                            : "text-[var(--cpc-crimson)] hover:underline"
+                        )}
+                      >
+                        {role.action}
+                      </Link>
+                    </li>
+                  )
+                })}
               </ul>
             </div>
           </div>

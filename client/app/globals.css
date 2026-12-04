@@ -89,28 +89,40 @@
 /*
  * Palette & type identity — Cordova Public College (CPC) portal.
  *
- * Palette, derived from the CPC crest:
- *   - navy field   : --cpc-navy-field. The fixed institutional surface used
- *                    for the hero visual, the auth brand panel, and the
- *                    footer. It stays deep navy in BOTH light and dark mode;
- *                    text on it uses --cpc-on-navy / --cpc-on-navy-muted.
- *   - navy ink     : --cpc-navy. Navy as *type* on light surfaces. It flips
- *                    to a pale navy in dark mode so headings stay legible
- *                    against the ink background. Pairs with
- *                    --cpc-navy-foreground (text drawn on top of --cpc-navy
- *                    fills, e.g. filled buttons).
- *   - crimson      : --cpc-crimson. The sharp secondary: primary marketing
- *                    CTAs, inline links, and destructive/error text. Never a
- *                    large field.
- *   - gold         : --cpc-gold. Hairlines, rules, and small crest details
- *                    only (gold rule under the eyebrow, the process
- *                    timeline, focus rings on navy). Never body text on
- *                    light surfaces.
- *   - parchment    : --cpc-parchment. A deeper warm band (process section).
- *                    In dark mode it becomes the dark panel. Page field is
- *                    --background.
+ * Palette — one global indigo system, derived from the CPC crest and UniSync.
+ * There are no page-scoped palette overrides: the landing hero, auth shell,
+ * and signed-in workspaces all read the same tokens from :root and .dark.
+ * "Navy" here means the crest's deep indigo (#000070 core), never a near-black
+ * neutral slate.
+ *   - background   : --background. Cool near-white field; cards sit one step
+ *                    above it. --foreground is the deep indigo ink (#101f4e).
+ *   - navy field   : --cpc-navy-field / --cpc-blue-field. The institutional
+ *                    deep-indigo surface used for the hero visual, the auth
+ *                    brand panel, and the footer. It stays deep in both light
+ *                    and dark mode; text on it uses --cpc-on-navy /
+ *                    --cpc-on-navy-muted.
+ *   - navy ink     : --cpc-navy. Deep indigo as *type* on light surfaces. It
+ *                    flips pale in dark mode so headings stay legible against
+ *                    the ink field. Pairs with --cpc-navy-foreground (text on
+ *                    indigo fills, e.g. filled buttons).
+ *   - primary      : --primary / --cpc-blue-active. The brighter UniSync
+ *                    indigo (#1e3a8a, #223a8f hover) for filled buttons and
+ *                    active states, always with a near-white foreground.
+ *   - quiet blues  : --secondary / --muted / --accent / --border / --input.
+ *                    The cool blue-grey washes and hairlines from UniSync.
+ *   - crimson      : --cpc-crimson (UniSync destructive). The sharp secondary:
+ *                    primary marketing CTAs, inline links, and error text.
+ *                    Never a large field.
+ *   - gold         : --cpc-gold (UniSync chart-4). Hairlines, rules, small
+ *                    crest details, and focus rings on navy. Never body text
+ *                    on light surfaces.
+ *   - parchment    : --cpc-parchment. A quiet wash for small tiles and hover
+ *                    rows. The process band itself is a deep-indigo field,
+ *                    part of the 60/30/10 balance: neutral canvas, indigo
+ *                    secondary surfaces, crimson/gold accents.
  *   - slate        : --cpc-slate. Neutral body copy on light surfaces.
- *   - ink          : --background in dark mode (deep navy-black).
+ *   - ring         : --ring, the UniSync blue-grey; the global focus outline
+ *                    still uses --cpc-navy, and gold on navy surfaces.
  *
  * Typography:
  *   - Display : Fraunces  → --font-serif / --font-display / font-serif.
@@ -132,102 +144,124 @@
  */
 
 :root {
-    /* Neutral surfaces: parchment field, near-white cards, slate text. */
-    --background: oklch(0.975 0.006 85);
-    --foreground: oklch(0.24 0.02 262);
-    --card: oklch(0.999 0 0);
-    --card-foreground: oklch(0.24 0.02 262);
+    /* UniSync neutrals: cool near-white field, white cards, deep indigo ink. */
+    --background: oklch(0.99 0.002 247.839);
+    --foreground: oklch(0.259 0.089 266.7);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.259 0.089 266.7);
     --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.24 0.02 262);
-    --input: oklch(0.925 0.005 85);
-    --ring: var(--cpc-navy);
+    --popover-foreground: oklch(0.259 0.089 266.7);
+    --input: oklch(0.928 0.006 264.531);
+    --ring: oklch(0.707 0.022 261.325);
 
-    /* Brand: navy anchors every filled surface, crimson carries actions. */
-    --primary: var(--cpc-navy-field);
-    --primary-foreground: var(--cpc-on-navy);
-    --secondary: oklch(0.945 0.007 85);
-    --secondary-foreground: var(--cpc-navy);
-    --muted: oklch(0.945 0.007 85);
-    --muted-foreground: oklch(0.505 0.012 260);
-    --accent: oklch(0.945 0.007 85);
-    --accent-foreground: var(--cpc-navy);
-    --destructive: var(--cpc-crimson);
-    --destructive-foreground: oklch(0.985 0 0);
+    /* Filled surfaces: UniSync indigo primary, cool wash for secondary states. */
+    --primary: oklch(0.379 0.138 265.5);
+    --primary-foreground: oklch(0.985 0.002 247.839);
+    --secondary: oklch(0.967 0.003 264.542);
+    --secondary-foreground: oklch(0.259 0.089 266.7);
+    --muted: oklch(0.967 0.003 264.542);
+    --muted-foreground: oklch(0.551 0.027 264.364);
+    --accent: oklch(0.967 0.003 264.542);
+    --accent-foreground: oklch(0.259 0.089 266.7);
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(0.985 0.002 247.839);
 
-    --border: oklch(0.905 0.007 85);
+    --border: oklch(0.928 0.006 264.531);
     --radius: 0.625rem;
 
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    /* Charts, from the same UniSync scale. */
+    --chart-1: oklch(0.488 0.243 264.376);
+    --chart-2: oklch(0.596 0.145 163.225);
+    --chart-3: oklch(0.707 0.022 261.325);
+    --chart-4: oklch(0.769 0.188 70.08);
+    --chart-5: oklch(0.398 0.07 227.392);
 
-    /* CPC brand tokens, derived from the college crest. */
-    --cpc-navy: oklch(0.26 0.028 262);
-    --cpc-navy-foreground: oklch(0.975 0.006 85);
-    --cpc-navy-field: oklch(0.245 0.03 262);
-    --cpc-on-navy: oklch(0.975 0.006 85);
-    --cpc-on-navy-muted: oklch(0.845 0.012 85);
-    --cpc-crimson: oklch(0.52 0.195 25);
-    --cpc-crimson-foreground: oklch(0.985 0 0);
-    --cpc-gold: oklch(0.72 0.11 75);
-    --cpc-gold-line: oklch(0.72 0.11 75 / 0.55);
-    --cpc-parchment: oklch(0.938 0.012 82);
-    --cpc-parchment-foreground: oklch(0.24 0.02 262);
-    --cpc-slate: oklch(0.475 0.012 260);
-    --cpc-slate-foreground: oklch(0.475 0.012 260);
+    --sidebar: oklch(0.984 0.003 247.858);
+    --sidebar-foreground: oklch(0.259 0.089 266.7);
+    --sidebar-primary: oklch(0.259 0.089 266.7);
+    --sidebar-primary-foreground: oklch(0.985 0.002 247.839);
+    --sidebar-accent: oklch(0.929 0.013 255.508);
+    --sidebar-accent-foreground: oklch(0.259 0.089 266.7);
+    --sidebar-border: oklch(0.929 0.013 255.508);
+    --sidebar-ring: oklch(0.707 0.022 261.325);
+
+    /* CPC brand tokens, keyed to the crest's deep indigo. */
+    --cpc-navy: oklch(0.259 0.089 266.7);
+    --cpc-navy-foreground: oklch(0.985 0.002 247.839);
+    --cpc-navy-field: oklch(0.259 0.089 266.7);
+    --cpc-on-navy: oklch(0.985 0.002 247.839);
+    --cpc-on-navy-muted: oklch(0.82 0.012 255);
+    --cpc-crimson: oklch(0.577 0.245 27.325);
+    --cpc-crimson-foreground: oklch(0.985 0.002 247.839);
+    --cpc-gold: oklch(0.769 0.188 70.08);
+    --cpc-gold-line: oklch(0.769 0.188 70.08 / 0.55);
+    --cpc-parchment: oklch(0.967 0.003 264.542);
+    --cpc-parchment-foreground: oklch(0.259 0.089 266.7);
+    --cpc-slate: oklch(0.551 0.027 264.364);
+    --cpc-slate-foreground: oklch(0.551 0.027 264.364);
+    --cpc-blue-field: oklch(0.259 0.089 266.7);
+    --cpc-blue-active: oklch(0.379 0.138 265.5);
+    --cpc-blue-wash: oklch(0.967 0.003 264.542);
 }
 
 .dark {
-    /* Ink field: the parchment page becomes a deep navy panel and every
-       "foreground" pairing inverts with it. The navy field surface does not
-       move — brand panels stay navy. */
-    --background: oklch(0.17 0.014 262);
-    --foreground: oklch(0.955 0.006 85);
-    --card: oklch(0.225 0.014 262);
-    --card-foreground: oklch(0.955 0.006 85);
-    --popover: oklch(0.225 0.014 262);
-    --popover-foreground: oklch(0.955 0.006 85);
-    --input: oklch(1 0 0 / 14%);
-    --ring: var(--cpc-gold);
+    /* UniSync ink field: indigo-tinted near-black, with lifted card surfaces. */
+    --background: oklch(0.13 0.055 266.8);
+    --foreground: oklch(0.984 0.003 247.858);
+    --card: oklch(0.21 0.058 266.8);
+    --card-foreground: oklch(0.984 0.003 247.858);
+    --popover: oklch(0.21 0.058 266.8);
+    --popover-foreground: oklch(0.984 0.003 247.858);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.551 0.027 264.364);
 
-    --primary: var(--cpc-navy-field);
-    --primary-foreground: var(--cpc-on-navy);
-    --secondary: oklch(0.28 0.013 262);
-    --secondary-foreground: oklch(0.955 0.006 85);
-    --muted: oklch(0.255 0.013 85);
-    --muted-foreground: oklch(0.74 0.01 260);
-    --accent: oklch(0.28 0.013 262);
-    --accent-foreground: oklch(0.955 0.006 85);
-    --destructive: var(--cpc-crimson);
-    --destructive-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.385 0.144 267.2);
+    --primary-foreground: oklch(0.985 0.002 247.839);
+    --secondary: oklch(0.279 0.041 260.031);
+    --secondary-foreground: oklch(0.984 0.003 247.858);
+    --muted: oklch(0.279 0.041 260.031);
+    --muted-foreground: oklch(0.704 0.04 256.788);
+    --accent: oklch(0.279 0.041 260.031);
+    --accent-foreground: oklch(0.984 0.003 247.858);
+    --destructive: oklch(0.704 0.191 22.216);
+    --destructive-foreground: oklch(0.208 0.042 265.755);
 
-    --border: oklch(1 0 0 / 12%);
+    --border: oklch(1 0 0 / 10%);
     --radius: 0.625rem;
 
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.623 0.214 259.815);
+    --chart-2: oklch(0.696 0.17 162.48);
+    --chart-3: oklch(0.704 0.04 256.788);
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.488 0.243 264.376);
 
-    /* Navy ink flips to pale type; the field surface and on-navy text do not. */
-    --cpc-navy: oklch(0.825 0.045 255);
-    --cpc-navy-foreground: oklch(0.175 0.03 262);
-    --cpc-crimson: oklch(0.73 0.155 30);
-    --cpc-gold: oklch(0.84 0.11 75);
-    --cpc-gold-line: oklch(0.84 0.11 75 / 0.45);
-    --cpc-parchment: oklch(0.245 0.014 82);
-    --cpc-parchment-foreground: oklch(0.94 0.006 85);
-    --cpc-slate: oklch(0.78 0.01 260);
-    --cpc-slate-foreground: oklch(0.78 0.01 260);
+    --sidebar: oklch(0.208 0.042 265.755);
+    --sidebar-foreground: oklch(0.984 0.003 247.858);
+    --sidebar-primary: oklch(0.929 0.013 255.508);
+    --sidebar-primary-foreground: oklch(0.208 0.042 265.755);
+    --sidebar-accent: oklch(0.279 0.041 260.031);
+    --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.551 0.027 264.364);
+
+    /* CPC brand tokens on the dark field: ink flips pale, field stays deep
+       indigo from the crest. */
+    --cpc-navy: oklch(0.984 0.003 247.858);
+    --cpc-navy-foreground: oklch(0.208 0.042 265.755);
+    --cpc-navy-field: oklch(0.26 0.09 266);
+    --cpc-on-navy: oklch(0.984 0.003 247.858);
+    --cpc-on-navy-muted: oklch(0.704 0.04 256.788);
+    --cpc-crimson: oklch(0.704 0.191 22.216);
+    --cpc-crimson-foreground: oklch(0.208 0.042 265.755);
+    --cpc-gold: oklch(0.828 0.189 84.429);
+    --cpc-gold-line: oklch(0.828 0.189 84.429 / 0.45);
+    --cpc-parchment: oklch(0.279 0.041 260.031);
+    --cpc-parchment-foreground: oklch(0.984 0.003 247.858);
+    --cpc-slate: oklch(0.704 0.04 256.788);
+    --cpc-slate-foreground: oklch(0.704 0.04 256.788);
+    --cpc-blue-field: oklch(0.26 0.09 266);
+    --cpc-blue-active: oklch(0.42 0.15 267);
+    --cpc-blue-wash: oklch(0.279 0.041 260.031);
 }
 
 @layer base {
@@ -244,8 +278,8 @@
         scroll-behavior: smooth;
     }
 
-    /* Fixed navy surface: hero visual, auth brand panel, footer. Inherited
-       colour so any child utility can still override it. */
+    /* Fixed navy surface: hero visual, auth brand panel, process band, footer.
+       Inherited colour so any child utility can still override it. */
     .navy-surface {
         background-color: var(--cpc-navy-field);
         color: var(--cpc-on-navy);
@@ -264,6 +298,48 @@
     .navy-surface:focus-visible {
         outline-color: var(--cpc-gold);
     }
+}
+
+/* Shared dashboard header surface: the same indigo as .navy-surface, with
+   light type inherited by its contents and a light hairline for inner rules.
+   Unlayered so it outranks utility colours on the header element itself. */
+.dashboard-header {
+    background-color: var(--cpc-navy-field);
+    color: var(--cpc-on-navy);
+    border-color: color-mix(in oklab, var(--cpc-on-navy) 15%, transparent);
+}
+
+/* Table header rows get a quiet lighter-indigo hover; static panel headers
+   deliberately do not react to the pointer. */
+.dashboard-header-row:hover {
+    background-color: color-mix(in oklab, var(--cpc-on-navy) 10%, var(--cpc-navy-field));
+}
+
+/* Buttons on indigo must drop the outline variant's light fill and its
+   hover text colour, otherwise their labels disappear into the field. */
+.header-outline-button,
+.header-destructive {
+    background-color: transparent;
+}
+
+.header-outline-button {
+    border-color: color-mix(in oklab, var(--cpc-on-navy) 30%, transparent);
+    color: var(--cpc-on-navy);
+}
+
+.header-outline-button:hover {
+    background-color: color-mix(in oklab, var(--cpc-on-navy) 10%, transparent);
+}
+
+/* Destructive actions on indigo need a lighter crimson than the light-mode
+   token to stay AA legible; the dark-mode destructive tone serves here. */
+.header-destructive {
+    border-color: color-mix(in oklab, oklch(0.704 0.191 22.216) 55%, transparent);
+    color: oklch(0.704 0.191 22.216);
+}
+
+.header-destructive:hover {
+    background-color: color-mix(in oklab, oklch(0.704 0.191 22.216) 15%, transparent);
 }
 
 /* The crest PNG carries translucent white corners. Left as-is on a light

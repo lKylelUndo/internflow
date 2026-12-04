@@ -256,13 +256,13 @@ export function DeanStudents() {
         <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-card">
           <Table className="min-w-[56rem]">
             <TableHeader>
-              <TableRow className="bg-[var(--cpc-parchment)] hover:bg-[var(--cpc-parchment)]">
-                <TableHead className="min-w-[16rem] text-xs text-[var(--cpc-slate)]">Student</TableHead>
-                <TableHead className="text-xs text-[var(--cpc-slate)]">Program</TableHead>
-                <TableHead className="text-xs text-[var(--cpc-slate)]">Year level</TableHead>
-                <TableHead className="text-xs text-[var(--cpc-slate)]">Eligibility</TableHead>
-                <TableHead className="text-xs text-[var(--cpc-slate)]">Verified</TableHead>
-                <TableHead className="text-right text-xs text-[var(--cpc-slate)]">Actions</TableHead>
+              <TableRow className="dashboard-header dashboard-header-row">
+                <TableHead className="min-w-[16rem] text-xs text-[var(--cpc-on-navy-muted)]">Student</TableHead>
+                <TableHead className="text-xs text-[var(--cpc-on-navy-muted)]">Program</TableHead>
+                <TableHead className="text-xs text-[var(--cpc-on-navy-muted)]">Year level</TableHead>
+                <TableHead className="text-xs text-[var(--cpc-on-navy-muted)]">Eligibility</TableHead>
+                <TableHead className="text-xs text-[var(--cpc-on-navy-muted)]">Verified</TableHead>
+                <TableHead className="text-right text-xs text-[var(--cpc-on-navy-muted)]">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

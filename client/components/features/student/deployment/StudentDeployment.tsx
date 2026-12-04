@@ -45,11 +45,11 @@ function PlacementOverview({ deployment, departmentName, programName }: { deploy
 
   return (
     <section aria-labelledby="placement-heading" className="overflow-hidden rounded-xl border border-[var(--border)] bg-card">
-      <div className="flex flex-col gap-4 border-b border-[var(--border)] bg-[var(--cpc-parchment)] px-5 py-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+      <div className="flex flex-col gap-4 border-b dashboard-header px-5 py-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
         <div className="min-w-0">
-          <p className="text-xs font-semibold text-[var(--cpc-slate)]">Placement</p>
-          <h2 id="placement-heading" className="mt-2 font-serif text-display-sm font-semibold tracking-tight text-[var(--cpc-navy)]">{deployment.company.name}</h2>
-          <p className="mt-1 text-sm text-[var(--cpc-slate)]">{deployment.internship.title}</p>
+          <p className="text-xs font-semibold text-[var(--cpc-on-navy-muted)]">Placement</p>
+          <h2 id="placement-heading" className="mt-2 font-serif text-display-sm font-semibold tracking-tight text-[var(--cpc-on-navy)]">{deployment.company.name}</h2>
+          <p className="mt-1 text-sm text-[var(--cpc-on-navy-muted)]">{deployment.internship.title}</p>
         </div>
         <StatusChip status={deployment.status} />
       </div>
